@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMC² Framework — Engagement Mastery Classroom Cycle | Illivar</title>
+  <meta name="description" content="A rotational 8-day instructional framework combining continuous measurement of student engagement and mastery with AI-ready differentiation strategies.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Tab Navigation */
+    .hub-tab {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hub-tab.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    /* 8-Day Playbook Accordions */
+    .accordion-day {
+      background-color: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      padding: 18px 22px;
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .accordion-day:hover {
+      border-color: #6366f1;
+      background-color: #f8fafc;
+    }
+    .accordion-day.active {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+      color: #312e81;
+    }
+    .day-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      background-color: #e0e7ff;
+      color: #3730a3;
+      margin-left: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .icon-toggle {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #4f46e5;
+      transition: transform 0.2s ease;
+      line-height: 1;
+    }
+    .accordion-day.active .icon-toggle {
+      transform: rotate(45deg);
+    }
+
+    .panel-day {
+      padding: 18px 22px;
+      display: none;
+      background-color: #ffffff;
+      border: 1px solid #4f46e5;
+      border-top: none;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .nested-accordion {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-top: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+    .nested-accordion:hover {
+      background-color: #f1f5f9;
+    }
+    .nested-accordion.active {
+      background-color: #eef2ff;
+      color: #3730a3;
+      border-color: #c7d2fe;
+    }
+    .nested-panel {
+      padding: 16px;
+      display: none;
+      border-left: 3px solid #4f46e5;
+      background-color: #ffffff;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Site Bar -->
+  <nav class="bg-slate-950 text-slate-300 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 h-14 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-6">
+        <a href="/" class="font-extrabold text-white text-sm tracking-tight flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block"></span>
+          ILLIVAR
+        </a>
+        <div class="hidden sm:flex items-center gap-5">
+          <a href="/emc2/" class="text-white font-semibold">EMC² Framework</a>
+          <a href="/ai-profile-creator/" class="hover:text-white transition">AI Student Profile Creator</a>
+        </div>
+      </div>
+      <a href="/ai-profile-creator/" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg transition">
+        Automate in Google Sheets &rarr;
+      </a>
+    </div>
+  </nav>
+
+  <div class="flex-1 p-4 md:p-8">
+
+    <!-- Hero & Core Pillars -->
+    <header class="max-w-7xl mx-auto mb-8 bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-xl border border-slate-800">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-6">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 bg-indigo-500/20 text-indigo-300 text-xs font-bold rounded-full border border-indigo-500/30">EMC² Framework</span>
+            <span class="text-xs text-slate-400">By Joel Houston &amp; César Jaramillo</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Engagement Mastery Classroom Cycle</h1>
+          <p class="text-slate-300 text-sm md:text-base mt-2 leading-relaxed">
+            A rotational 8-day instructional cycle that uses the continuous measurement of student <strong>engagement</strong> and <strong>mastery</strong> to tailor lessons, scaffolding, and real-world challenges to every learner.
+          </p>
+        </div>
+
+        <!-- Global Framework Modals -->
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="openModal('universal-choiceboard')" class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl shadow-md transition flex items-center gap-1.5">
+            <span>📋</span> Multi-Pathway Choiceboards
+          </button>
+          <button onclick="openModal('universal-poe')" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition flex items-center gap-1.5">
+            <span>🔄</span> Adaptive POE Engine
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Pillar Definitions + Rotation Loop -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-slate-800">
+        <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-400 mb-1">Pillar 1 · Engagement</div>
+          <div class="text-sm font-bold text-white mb-1">Driven by purpose, not compliance</div>
+          <p class="text-xs text-slate-300 leading-relaxed">Engagement is created when high attention meets deep commitment—captured continuously through structured student reflections and classroom observations.</p>
+        </div>
+        <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-1">Pillar 2 · Mastery</div>
+          <div class="text-sm font-bold text-white mb-1">Fixed standards, flexible pathways</div>
+          <p class="text-xs text-slate-300 leading-relaxed">Mastery requires reaching a non-negotiable threshold of deep understanding, while varying entry points, cognitive scaffolds, and pacing.</p>
+        </div>
+        <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">The 2-Rotation Engine</div>
+          <div class="text-sm font-bold text-white mb-1">Telemetry-driven grouping</div>
+          <p class="text-xs text-slate-300 leading-relaxed"><strong>Rotation 1</strong> builds the intellectual floor and baseline signals; <strong>Day 7</strong> (Reflection) + <strong>Day 8</strong> (Assessment) sort students into quadrants for <strong>Rotation 2</strong>.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Hub Switcher -->
+    <div class="max-w-7xl mx-auto mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="inline-flex bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 self-start">
+        <button id="btn-view-matrix" onclick="switchHubView('matrix')" class="hub-tab active px-4 py-2 rounded-xl text-xs font-bold">
+          1. Differentiated Instruction Matrix
+        </button>
+        <button id="btn-view-playbook" onclick="switchHubView('playbook')" class="hub-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900">
+          2. 8-Day Rotation Playbook
+        </button>
+      </div>
+      <span class="text-xs text-slate-500">Click any strategy or recipe to copy ready-to-use teacher AI prompts.</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: DIFFERENTIATED INSTRUCTION MATRIX                             -->
+    <!-- ===================================================================== -->
+    <div id="view-matrix" class="max-w-7xl mx-auto">
+      <!-- Subject Filters -->
+      <div class="bg-white rounded-2xl p-4 md:p-5 shadow-sm border border-slate-200 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <span class="text-xs uppercase font-bold tracking-wider text-slate-500">Filter Discipline Focus Area:</span>
+        <div class="flex flex-wrap gap-2" id="filter-container">
+          <button data-subject="all" onclick="filterSubject('all', this)" class="subject-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-sm">
+            ✨ All Subjects
+          </button>
+          <button data-subject="stem" onclick="filterSubject('stem', this)" class="subject-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            🧪 Science / STEM
+          </button>
+          <button data-subject="humanities" onclick="filterSubject('humanities', this)" class="subject-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            📚 Humanities
+          </button>
+          <button data-subject="arts" onclick="filterSubject('arts', this)" class="subject-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            🎨 Fine Arts
+          </button>
+          <button data-subject="pe" onclick="filterSubject('pe', this)" class="subject-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            🏃 Physical Education
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Quadrant Grid -->
+      <main class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Upper-Left: High Engagement / Low Mastery -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-8 border-t-amber-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-lg font-extrabold text-slate-900">The Eager Novices</h2>
+              <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">HE / LM</span>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">High Engagement / Low Mastery</p>
+            <div class="bg-amber-50/60 text-amber-900 text-xs p-3 rounded-lg border border-amber-200/60 mb-4">
+              <strong>Goal:</strong> Channel high motivation into executive function, error analysis, and schema reorganization without dampening enthusiasm.
+            </div>
+            <ul id="list-he-lm" class="space-y-3"></ul>
+          </div>
+        </section>
+
+        <!-- Upper-Right: High Engagement / High Mastery -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-8 border-t-emerald-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-lg font-extrabold text-slate-900">The Accelerators</h2>
+              <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">HE / HM</span>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">High Engagement / High Mastery</p>
+            <div class="bg-emerald-50/60 text-emerald-900 text-xs p-3 rounded-lg border border-emerald-200/60 mb-4">
+              <strong>Goal:</strong> Provide productive frustration, multi-variable constraints, authentic research tools, and iterative design loops.
+            </div>
+            <ul id="list-he-hm" class="space-y-3"></ul>
+          </div>
+        </section>
+
+        <!-- Bottom-Left: Low Engagement / Low Mastery -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-8 border-t-rose-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-lg font-extrabold text-slate-900">The Disconnected Strugglers</h2>
+              <span class="px-2.5 py-1 bg-rose-100 text-rose-800 text-xs font-bold rounded-full">LE / LM</span>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Low Engagement / Low Mastery</p>
+            <div class="bg-rose-50/60 text-rose-900 text-xs p-3 rounded-lg border border-rose-200/60 mb-4">
+              <strong>Goal:</strong> Protect working memory, remove high-stakes ambiguity, lock in baseline vocabulary, and guarantee early success.
+            </div>
+            <ul id="list-le-lm" class="space-y-3"></ul>
+          </div>
+        </section>
+
+        <!-- Bottom-Right: Low Engagement / High Mastery -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-8 border-t-sky-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-lg font-extrabold text-slate-900">The Coasting Experts</h2>
+              <span class="px-2.5 py-1 bg-sky-100 text-sky-800 text-xs font-bold rounded-full">LE / HM</span>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Low Engagement / High Mastery</p>
+            <div class="bg-sky-50/60 text-sky-900 text-xs p-3 rounded-lg border border-sky-200/60 mb-4">
+              <strong>Goal:</strong> Re-engage through authentic workforce personas, community data-to-action, edge-case testing, and real audiences.
+            </div>
+            <ul id="list-le-hm" class="space-y-3"></ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: 8-DAY ROTATION COMPANION PLAYBOOK                             -->
+    <!-- ===================================================================== -->
+    <div id="view-playbook" class="max-w-5xl mx-auto hidden">
+      <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 mb-4">
+        <h2 class="text-lg font-extrabold text-slate-900">The 8-Day Operational Structure</h2>
+        <p class="text-xs md:text-sm text-slate-600 mt-1">
+          Expand each phase to review pedagogical guardrails, classroom applications, and copy-ready AI prompt recipes. Note: Days 7 and 8 can be swapped (Assess before Reflect) depending on unit pacing.
+        </p>
+      </div>
+
+      <!-- DAY 1 -->
+      <button class="accordion-day">
+        <span>Day 1: Encoding <span class="day-badge">Intellectual Floor</span></span>
+        <span class="icon-toggle">+</span>
+      </button>
+      <div class="panel-day">
+        <button class="nested-accordion"><span>Purpose &amp; Core Principles</span><span>+</span></button>
+        <div class="nested-panel">
+          <ul class="list-disc pl-5 space-y-2 mb-4">
+            <li><strong>Building Mental Models:</strong> Establishing core concepts, logic maps, and causal mechanisms needed for the entire 8-day cycle.</li>
+            <li><strong>Vocabulary Stabilization:</strong> Defining key disciplinary language to prevent "Foundational Gaps" that mask as conceptual misunderstandings later.</li>
+            <li><strong>Creating Shared Experiences:</strong> Ensuring every student, regardless of background, receives identical foundational exposure.</li>
+            <li><strong>Respecting Cognitive Limits:</strong> Chunking direct instruction to prevent overloading student working memory.</li>
+            <li><strong>Scaffolding for Future Thinking:</strong> Providing prerequisite background knowledge required for upcoming productive struggle.</li>
+          </ul>
+          <div class="bg-rose-50 border border-rose-200 border-l-4 border-l-rose-600 p-3.5 rounded-lg text-xs text-slate-700">
+            <strong class="block text-rose-700 uppercase tracking-wider mb-1">The Guardrail (What This Phase Is NOT)</strong>
+            Do NOT include open-ended labs, sensor exploration, or autonomous student projects on Day 1. The sole focus is establishing identical foundational exposure and locking in vocabulary before productive struggle begins.
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>Classroom Examples</span><span>+</span></button>
+        <div class="nested-panel">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-1.5 mb-2">Science Application</h4>
+              <p class="mb-2"><strong>The Anchor:</strong> Direct instruction slide deck generated via AI establishing the unit's intellectual floor.</p>
+              <p class="mb-2"><strong>The Action:</strong> Explicit definition and locking in of terms like <em>Normal Force</em> and <em>Vector Components</em>.</p>
+              <p><strong>12-Minute Rule:</strong> Teacher interrupts lecture every 12 minutes for an LPOE "Predict" prompt on mini-whiteboards before continuing.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-1.5 mb-2">Humanities Application</h4>
+              <p class="mb-2"><strong>The Anchor:</strong> Storytelling lecture following Story Structure (Causality, Conflict, Complications, Character).</p>
+              <p class="mb-2"><strong>The Action:</strong> Shared screen text annotation to stabilize terms like <em>Strategic Compliance</em>.</p>
+              <p><strong>12-Minute Rule:</strong> Lecture pauses every 12 minutes for a "Turn and Talk" connecting historical themes to modern scenarios.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>AI Prompt Recipes</span><span>+</span></button>
+        <div class="nested-panel space-y-4">
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe 1: The 8-Day Roadmap</span>
+              <button onclick="copyPrompt('p1', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p1" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">You are an expert curriculum designer. Based on the following [Insert Standard or Learning Progression], create a high-level 8-day rotation outline for the EMC² framework. Ensure Day 1 focuses exclusively on building the 'Intellectual Floor' through encoding mental models and stabilizing vocabulary. Hard Guardrail: Do not include labs, sensor exploration, or autonomous projects for Day 1.</pre>
+          </div>
+
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe 2: Deep-Dive Slide Outline</span>
+              <button onclick="copyPrompt('p2', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p2" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">Using the uploaded sources, create a detailed slide outline for Day 1 Direct Instruction on [Topic]. The outline must follow these EMC² guardrails:
+1. Story Structure: Organize the content using the 4 Cs (Causality, Conflict, Complications, and Character) to enhance retention.
+2. Vocabulary Stabilization: Identify 3-5 key disciplinary terms and create slides that explicitly 'lock-in' their definitions before moving to complex concepts.
+3. The 12-Minute Rule: Every 12 minutes, insert an 'Engagement Break' slide (e.g., a 'Turn and Talk' or an LPOE 'Predict' prompt) to prevent cognitive overload.
+Format: Output the response as a Markdown outline optimized for slide creation, including teacher notes for each activity.</pre>
+          </div>
+
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe 3: The 12-Minute "Easy Button"</span>
+              <button onclick="copyPrompt('p3', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p3" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">Review this slide outline for [Topic]. Insert a 2-minute 'Predict' prompt every 12 minutes to protect student working memory. Ensure the causal logic is broken into a manageable 3-step chain to avoid overloading the 'Intellectual Floor'.</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAYS 2-3 -->
+      <button class="accordion-day">
+        <span>Days 2–3: Mastery <span class="day-badge">Productive Struggle</span></span>
+        <span class="icon-toggle">+</span>
+      </button>
+      <div class="panel-day">
+        <button class="nested-accordion"><span>Purpose &amp; Core Principles</span><span>+</span></button>
+        <div class="nested-panel">
+          <ul class="list-disc pl-5 space-y-2 mb-4">
+            <li><strong>Productive Struggle:</strong> Students struggle actively with concepts to shift them from working memory into long-term storage.</li>
+            <li><strong>Differentiation by Need:</strong> Grouping students by readiness to keep everyone operating inside their Zone of Proximal Development (ZPD).</li>
+            <li><strong>Variable Modalities:</strong> Offering alternative representations (simulations, graphic organizers, logic bridges) if a student didn't grasp the Day 1 presentation.</li>
+          </ul>
+          <div class="bg-rose-50 border border-rose-200 border-l-4 border-l-rose-600 p-3.5 rounded-lg text-xs text-slate-700">
+            <strong class="block text-rose-700 uppercase tracking-wider mb-1">The Guardrail (What This Phase Is NOT)</strong>
+            Do NOT deliver whole-group lectures or hand out passive fill-in-the-blank worksheets. This phase requires student-led active problem solving inside each learner's Zone of Proximal Development (ZPD).
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>Classroom Examples</span><span>+</span></button>
+        <div class="nested-panel">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-1.5 mb-2">Math (Algebraic Functions)</h4>
+              <p class="mb-2"><strong>Tiers of Struggle:</strong> Low Mastery uses Logic Bridges (LPOE cycle) for quadratic equations. High Mastery tackles "Black Box" mysteries, reverse-engineering quadratic formulas from parabolic graphs.</p>
+              <p><strong>Teacher Role:</strong> Anchored with the Low Mastery group to provide scaffolded clues without revealing mathematical logic.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-1.5 mb-2">English (Literary Analysis)</h4>
+              <p class="mb-2"><strong>Specialty Jigsaw:</strong> Quadrants examine dramatic irony. One group maps archaic vocabulary to motive. High Mastery performs an iterative rewrite in iambic pentameter with failure analysis.</p>
+              <p><strong>Teacher Role:</strong> Acts as a consultant floating between groups while High Mastery follows autonomous protocol sheets.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>AI Prompt Recipes</span><span>+</span></button>
+        <div class="nested-panel space-y-4">
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe 1: 'Tiers of Struggle' Choiceboard</span>
+              <button onclick="copyPrompt('p4', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p4" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">Create a 3-tier 'Mastery Choiceboard' for students to explore [Topic].
+Tier 1 (High Support): A 'Learn-Predict-Observe' activity that provides a vocabulary bank and a structured graphic organizer to map out the steps of the process.
+Tier 2 (Standard): A 'Logic Bridge' activity where students must apply the concept to a new but similar scenario.
+Tier 3 (Extension): A 'Black Box Mystery' where students are given a final result and must reverse-engineer the logic that created it. Ensure all tasks require at least 45 minutes of active student thinking.</pre>
+          </div>
+
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe 2: Scaffolded Clue Generator</span>
+              <button onclick="copyPrompt('p5', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p5" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">For a student struggling with [Specific Task], generate three tiered 'Clue Cards':
+Clue 1 (The Nudge): A question that refocuses their attention on a detail they might have missed.
+Clue 2 (The Hint): A reminder of a specific vocabulary term or a prerequisite rule from Day 1.
+Clue 3 (The Bridge): A partially completed 'First-Step Template' to help them get past a 'warm start' block.
+Constraint: Do not provide the final answer; provide the support needed for the student to find it.</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <button class="accordion-day">
+        <span>Day 4: Self-Diagnosis <span class="day-badge">Diagnostic Bridge</span></span>
+        <span class="icon-toggle">+</span>
+      </button>
+      <div class="panel-day">
+        <button class="nested-accordion"><span>Purpose &amp; Core Principles</span><span>+</span></button>
+        <div class="nested-panel">
+          <ul class="list-disc pl-5 space-y-2 mb-4">
+            <li><strong>Verification of Internalization:</strong> Testing independent ability to solve problems without external cues.</li>
+            <li><strong>Shift to Self-Regulation:</strong> Students use validation tools (logic keys) to transform into active managers of their own progress.</li>
+            <li><strong>Gap Identification:</strong> Distinguishing between Foundational Gaps (prerequisite skills) and Conceptual Gaps (unit misunderstanding).</li>
+            <li><strong>The Consultant Shift:</strong> Teacher targets individual friction points rather than managing whole-class instruction.</li>
+          </ul>
+          <div class="bg-rose-50 border border-rose-200 border-l-4 border-l-rose-600 p-3.5 rounded-lg text-xs text-slate-700">
+            <strong class="block text-rose-700 uppercase tracking-wider mb-1">The Guardrail (What This Phase Is NOT)</strong>
+            Do NOT issue a teacher-graded quiz or deliver new direct instruction. Day 4 is an ungraded self-audit that transfers assessment responsibility entirely to the learner.
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>Classroom Examples</span><span>+</span></button>
+        <div class="nested-panel">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-1.5 mb-2">Science (Biology)</h4>
+              <p class="mb-2"><strong>The Check:</strong> Students solve a 4-item Diagnostic Set on fossil records.</p>
+              <p><strong>Self-Diagnosis:</strong> Work is compared against a "Transparent Logic Map" detailing mental steps. Students highlight where reasoning fractured.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-1.5 mb-2">Humanities (History)</h4>
+              <p class="mb-2"><strong>The Logic Check:</strong> Students complete a "Diagnostic Brief" applying historical claims to local contexts.</p>
+              <p><strong>Validation Loop:</strong> Students self-annotate drafts against a "Model Auditor Report" to identify logic gaps.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>AI Prompt Recipes</span><span>+</span></button>
+        <div class="nested-panel space-y-4">
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe 1: 'Diagnostic Set' Generator</span>
+              <button onclick="copyPrompt('p6', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p6" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">Based on the learning targets for [Insert Topic], generate a 'Diagnostic Set' of 4 independent problems or tasks:
+Problem 1 (Prerequisite): Checks for basic vocabulary and foundational knowledge.
+Problem 2 (Standard): A straightforward application of the core concept.
+Problem 3 (Advanced): Requires the student to apply the concept to a new scenario.
+Problem 4 (Deep Structure): Requires the student to explain the causal logic behind their answer.
+Constraint: Ensure these tasks do not introduce new variables; they must stay strictly within the logic taught previously.</pre>
+          </div>
+
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe 2: Transparent Logic Key</span>
+              <button onclick="copyPrompt('p7', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p7" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">For the Diagnostic Set generated above, create a 'Transparent Answer Key.' For each problem:
+1. Step-by-Step Logic: List the specific mental steps or procedures required to reach the answer.
+2. The 'Why': Provide a one-sentence explanation of the conceptual rule being applied.
+3. Self-Check Question: Include a question for the student to ask themselves if they got the answer wrong.</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAYS 5-6 -->
+      <button class="accordion-day">
+        <span>Days 5–6: Engagement <span class="day-badge">Low-Stakes Sandbox</span></span>
+        <span class="icon-toggle">+</span>
+      </button>
+      <div class="panel-day">
+        <button class="nested-accordion"><span>Purpose &amp; Core Principles</span><span>+</span></button>
+        <div class="nested-panel">
+          <ul class="list-disc pl-5 space-y-2 mb-4">
+            <li><strong>The "So What?" Connection:</strong> Connecting abstract concepts directly to workforce personas, local issues, or global challenges.</li>
+            <li><strong>Low-Stakes Sandbox:</strong> Non-graded environment providing psychological safety to iterate and redesign.</li>
+            <li><strong>Role Integration:</strong> Utilizing professional roles (e.g., Data Analyst, Lead Consultant) to distribute cognitive load.</li>
+          </ul>
+          <div class="bg-rose-50 border border-rose-200 border-l-4 border-l-rose-600 p-3.5 rounded-lg text-xs text-slate-700">
+            <strong class="block text-rose-700 uppercase tracking-wider mb-1">The Guardrail (What This Phase Is NOT)</strong>
+            Do NOT attach grades or letter points. Days 5–6 must remain a non-punitive sandbox where students can make mistakes, iterate, and solve messy problems without GPA anxiety.
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>Classroom Examples</span><span>+</span></button>
+        <div class="nested-panel">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-1.5 mb-2">Math / STEM (Municipal Planning)</h4>
+              <p class="mb-2"><strong>Workforce Persona:</strong> Class acts as a consulting firm responding to a municipal Request for Proposal (RFP) on transit bottlenecks.</p>
+              <p><strong>Non-Punitive Iteration:</strong> Drafts are tested against simulated budget/route friction points. Teams pivot immediately upon failure.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-1.5 mb-2">Humanities / ELA (Policy Briefs)</h4>
+              <p class="mb-2"><strong>Technical Tension:</strong> Teams balance coastal tourism economics against environmental bay preservation.</p>
+              <p><strong>Deliverable:</strong> Teams draft Policy Briefs evaluated purely via peer "Rose, Thorn, Bud" feedback rather than letter grades.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>AI Prompt Recipes</span><span>+</span></button>
+        <div class="nested-panel space-y-4">
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe 1: Workforce Persona Client RFP</span>
+              <button onclick="copyPrompt('p8', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p8" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">You are an expert instructional designer. Rebrand [Insert Topic/Standard] as a professional deliverable for a specific workforce persona (e.g., Policy Advisor, Environmental Engineer). Generate:
+1. A student-facing 'Request for Proposal' (RFP) explaining a messy problem needing solution.
+2. A 'Client Satisfaction Rubric' defining success on professional standards rather than school grades.
+3. A list of 3 potential real-world constraints causing initial attempts to fail, prompting iteration.</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 7 -->
+      <button class="accordion-day">
+        <span>Day 7: Reflection <span class="day-badge">Student Voice Telemetry</span></span>
+        <span class="icon-toggle">+</span>
+      </button>
+      <div class="panel-day">
+        <button class="nested-accordion"><span>Purpose &amp; Core Principles</span><span>+</span></button>
+        <div class="nested-panel">
+          <ul class="list-disc pl-5 space-y-2 mb-4">
+            <li><strong>Mapping Engagement:</strong> Capturing ungraded sentiment data to plot student engagement for the next 8-day cycle.</li>
+            <li><strong>Isolating Friction (The Thorn):</strong> Giving students a safe, open-response channel to highlight specific learning bottlenecks.</li>
+            <li><strong>Capturing Momentum (The Horizon):</strong> Uncovering student interests and real-world connections for upcoming projects.</li>
+          </ul>
+          <div class="bg-rose-50 border border-rose-200 border-l-4 border-l-rose-600 p-3.5 rounded-lg text-xs text-slate-700">
+            <strong class="block text-rose-700 uppercase tracking-wider mb-1">The Guardrail (What This Phase Is NOT)</strong>
+            Do NOT treat this as a formal content test or a generic "Did you like this class?" exit ticket. Day 7 captures structured telemetry on student confidence, effort, and learning bottlenecks.
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>AI Prompt Recipes</span><span>+</span></button>
+        <div class="nested-panel space-y-4">
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe: 'Thorn &amp; Horizon' Reflection Log</span>
+              <button onclick="copyPrompt('p9', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p9" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">Design a student reflection log for the end of an instructional unit on [Insert Topic]. Include:
+1. Sentiment Scale: A 5-question Likert scale (1-5) assessing confidence, effort, and utility.
+2. The Thorn (Friction): An open-response box asking: 'What specific concept or task was the biggest obstacle to your learning during this unit?'
+3. The Horizon (Momentum): An open-response box asking: 'What part made you curious to learn more, and how would you connect this to a real-world career?'</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 8 -->
+      <button class="accordion-day">
+        <span>Day 8: Summative <span class="day-badge">The Final Gate</span></span>
+        <span class="icon-toggle">+</span>
+      </button>
+      <div class="panel-day">
+        <button class="nested-accordion"><span>Purpose &amp; Core Principles</span><span>+</span></button>
+        <div class="nested-panel">
+          <ul class="list-disc pl-5 space-y-2 mb-4">
+            <li><strong>Pure Academic Target:</strong> Verifying independent proficiency on core standards without group support.</li>
+            <li><strong>Process Over Product:</strong> Evaluating underlying reasoning and how students iterated work based on earlier feedback.</li>
+            <li><strong>The Quadrant Reset:</strong> Pairing Day 8 mastery scores with Day 7 reflection telemetry to re-map student groups for the next 8-day cycle.</li>
+          </ul>
+          <div class="bg-rose-50 border border-rose-200 border-l-4 border-l-rose-600 p-3.5 rounded-lg text-xs text-slate-700">
+            <strong class="block text-rose-700 uppercase tracking-wider mb-1">The Guardrail (What This Phase Is NOT)</strong>
+            Do NOT include engagement or sentiment questions on Day 8. This day belongs strictly to individual, criterion-referenced academic verification.
+          </div>
+        </div>
+
+        <button class="nested-accordion"><span>AI Prompt Recipes</span><span>+</span></button>
+        <div class="nested-panel space-y-4">
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-bold text-indigo-300 text-xs">Recipe: Learner Grouping Matrix</span>
+              <button onclick="copyPrompt('p10', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded transition">Copy Prompt</button>
+            </div>
+            <pre id="p10" class="font-mono text-xs whitespace-pre-wrap leading-relaxed">Act as a data-driven educational analyst. I will provide a list of students, their qualitative sentiment feedback from Day 7 reflections, and their Day 8 assessment scores (out of 4.0). Sort students into four actionable planning quadrants:
+1. High Engagement / High Mastery: Mentors &amp; self-guided extension leaders.
+2. High Engagement / Low Mastery: Target for foundational gap bridging and scaffolding.
+3. Low Engagement / High Mastery: Target for high-autonomy, real-world choiceboards.
+4. Low Engagement / Low Mastery: Target for intensive direct intervention.</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Callout Banner Linking to Add-on -->
+    <section class="max-w-7xl mx-auto mt-10 bg-indigo-950 text-white rounded-2xl p-6 md:p-8 border border-indigo-800/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Google Sheets Companion Add-On</span>
+        <h3 class="text-xl font-extrabold mt-1">Automate EMC² Quadrant Tracking with Student Reflections</h3>
+        <p class="text-sm text-indigo-200 mt-1 max-w-2xl">
+          Turn Day 7 Google Form reflections and Standards-Based Grading scores into automatically updated EMC² quadrant placements and personalized student profiles inside Google Sheets.
+        </p>
+      </div>
+      <a href="/ai-profile-creator/" class="px-5 py-3 bg-white text-indigo-950 hover:bg-indigo-50 font-bold text-xs rounded-xl shadow-md transition shrink-0">
+        Explore AI Student Profile Creator &rarr;
+      </a>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 py-6 px-4 md:px-8 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>&copy; 2026 Illivar · Engagement Mastery Classroom Cycle (EMC²) by Joel Houston &amp; César Jaramillo</div>
+      <div class="flex items-center gap-4">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <a href="/ai-profile-creator/" class="hover:text-white transition">AI Profile Creator</a>
+        <a href="/ai-profile-creator/privacy.html" class="hover:text-white transition">Privacy</a>
+        <a href="/ai-profile-creator/terms.html" class="hover:text-white transition">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal Overlay -->
+  <div id="modalOverlay" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="closeModalOnBG(event)">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto border-t-8 border-t-indigo-600" id="modalCard">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold p-1 leading-none">&times;</button>
+      <span id="modalTag" class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1 block">Strategy Detail</span>
+      <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900 mb-4">Strategy Title</h3>
+      <div id="modalBody" class="space-y-4 text-sm text-slate-600 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    // Hub Tab Switcher
+    function switchHubView(viewName) {
+      const matrixEl = document.getElementById('view-matrix');
+      const playbookEl = document.getElementById('view-playbook');
+      const btnMatrix = document.getElementById('btn-view-matrix');
+      const btnPlaybook = document.getElementById('btn-view-playbook');
+
+      if (viewName === 'playbook') {
+        matrixEl.classList.add('hidden');
+        playbookEl.classList.remove('hidden');
+        btnPlaybook.className = 'hub-tab active px-4 py-2 rounded-xl text-xs font-bold';
+        btnMatrix.className = 'hub-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900';
+      } else {
+        playbookEl.classList.add('hidden');
+        matrixEl.classList.remove('hidden');
+        btnMatrix.className = 'hub-tab active px-4 py-2 rounded-xl text-xs font-bold';
+        btnPlaybook.className = 'hub-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    // Strategy Database mapped by Quadrant and Subject
+    const strategiesDatabase = {
+      'he-lm': [
+        { id: 'poe-cycles', name: 'Classic POE Cycle', subjects: ['stem', 'humanities', 'pe'], desc: 'Predict-Observe-Explain cycle leveraging motivation to force explicit hypothesis testing and schema reorganization.' },
+        { id: 'exam-wrappers', name: 'Diagnostic Exam/Task Wrappers', subjects: ['stem', 'humanities', 'arts', 'pe'], desc: 'Post-assessment metacognitive tools categorizing errors into careless slips vs. foundational misconceptions.' },
+        { id: 'logic-bridges', name: 'Logic & Thesis Scaffolds', subjects: ['stem', 'humanities'], desc: 'Flowcharts converting intuitive ideas into structured, evidence-backed claims without stifling drive.' }
+      ],
+      'he-hm': [
+        { id: 'citizen-science', name: 'Citizen Science & Data Literacy', subjects: ['stem', 'humanities'], desc: 'Contribute observations to live scientific research networks (NASA Globe, Tuva, ArcGIS) with quality control checks.' },
+        { id: 'iterative-design', name: 'Iterative Design & Failure Loops', subjects: ['stem', 'humanities', 'arts'], desc: 'Multi-variable design challenges using intentional structural failure points (Version 1) to evaluate revision.' },
+        { id: 'tactical-design', name: 'Tactical System Design', subjects: ['pe', 'arts'], desc: 'Invent modified game rules or complex performance choreography under tight physical and strategic constraints.' }
+      ],
+      'le-lm': [
+        { id: 'lpo-cycles', name: 'Learn-Predict-Observe (LPO)', subjects: ['stem', 'humanities', 'arts', 'pe'], desc: 'Learn-first sequence protecting working memory with core vocabulary before asking for structured predictions.' },
+        { id: 'phenomenon', name: 'Phenomenon Conflict Stories', subjects: ['stem', 'humanities', 'arts'], desc: '100-word narrative paradoxes paired with bite-sized 3-step logic chains to spark curiosity without cognitive overload.' },
+        { id: 'chunked-text', name: '12-Minute Chunked Text & Bridge', subjects: ['stem', 'humanities', 'arts', 'pe'], desc: 'Caps reading/instruction at 12 minutes with immediate turn-and-talk prompts and sentence starters.' }
+      ],
+      'le-hm': [
+        { id: 'poee-cycles', name: 'POEE Active Variable Cycles', subjects: ['stem', 'humanities', 'pe'], desc: 'Extends standard POE into an open-ended "Explore" phase for unscripted edge-case testing and variable manipulation.' },
+        { id: 'service-learning', name: 'Service Learning & Community Data', subjects: ['stem', 'humanities', 'arts', 'pe'], desc: 'Data-to-action projects converting academic mastery into policy briefs, audits, or public presentations.' },
+        { id: 'workforce-personas', name: 'Workforce Personas & Client Briefs', subjects: ['stem', 'humanities', 'arts', 'pe'], desc: 'Simulated client challenges with professional industry constraints and external target audiences.' }
+      ]
+    };
+
+    // Full AI Prompt Templates & Modal Content
+    const modalContentData = {
+      'universal-choiceboard': {
+        title: 'Multi-Pathway Choiceboard Matrix (5.1)',
+        tag: 'Universal Framework (All Quadrants)',
+        body: `
+          <p class="text-slate-600">Provides structured autonomy across all engagement and mastery levels. In Rotation 1, students choose entry pathways based on preference; in Rotation 2, teachers route students based on Day 8 assessment data.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-universal-choiceboard">Design a student-facing 4-Pathway Choiceboard Matrix for [INSERT LEARNING STANDARD/TOPIC] in [INSERT SUBJECT] for grade [INSERT GRADE LEVEL].
+
+Format the choiceboard as a 4x3 Markdown Table with 3 Learning Category Columns:
+1. Creative & Visual
+2. Kinesthetic & Interactive
+3. Analytical & Logical
+
+Organize the table rows into 4 Quadrant-Tailored Pathways using ONLY student-facing titles:
+1. Pathway 1: "Foundation & Setup"
+  - Focus: Entry-level tasks, low cognitive overload, heavy visual frames, sentence stems, and direct Learn-Predict-Observe structures.
+2. Pathway 2: "Practice & Refine"
+  - Focus: Guided practice, diagnostic self-correction, structured Predict-Observe-Explain (POE) activities, and misconception-busting tasks.
+3. Pathway 3: "Real-World Application"
+  - Focus: Authentic workforce personas, client deliverables, community data-to-action projects, and high-utility tasks.
+4. Pathway 4: "Inquiry & Mastery"
+  - Focus: Multi-variable constraints, raw dataset analysis, iterative failure loops, and original creation.
+
+Below the table, provide:
+1. Universal Success Rubric: 3 shared evaluation criteria (e.g., Core Concept Accuracy, Quality of Evidence/Reasoning, Clarity of Communication) that apply equally across all pathways.
+2. Student Choice Guidance: A brief 2-sentence prompt helping students select the pathway matching their current confidence and goals.</span>
+            <button onclick="copyPrompt('prompt-universal-choiceboard', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'universal-poe': {
+        title: 'Adaptive POE Framework Engine (5.2)',
+        tag: 'Universal Framework (All Quadrants)',
+        body: `
+          <p class="text-slate-600">Adapts Predict-Observe-Explain mechanics across all four learner profiles—scaling from scaffolded Learn-First cycles (LPO) to advanced multi-variable failure loops.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-universal-poe">Generate a comprehensive, multi-tiered Inquiry Sequence for [INSERT TOPIC/CONCEPT] in [INSERT SUBJECT] that adapts the Predict-Observe-Explain (POE) model across four distinct student profiles.
+
+Output 4 distinct, fully developed task variations:
+1. Learn-Predict-Observe (LPO) Cycle (For Low Engagement / Low Mastery)
+  - Learn Phase: A 3-sentence direct-instruction summary establishing core vocabulary and foundational mental models.
+  - Predict Phase: A structured multiple-choice prediction prompt with embedded sentence stems ("I predict X because Y").
+  - Observe Phase: A guided 3-column verification chart (What I Predicted vs. What Occurred vs. Core Takeaway).
+
+2. Classic POE Cycle (For High Engagement / Low Mastery)
+  - Predict Phase: A compelling, counter-intuitive hypothesis challenge asking students to predict an outcome and justify their logic.
+  - Observe Phase: A structured observation log specifying exact qualitative variables and quantitative metrics to monitor.
+  - Explain Phase: A guided graphic organizer prompt linking student observations to formal academic terminology and underlying principles.
+
+3. Predict-Observe-Explain-Explore (POEE) Cycle (For Low Engagement / High Mastery)
+  - POE Core: A condensed high-level predictive inquiry scenario.
+  - Explore Phase: An open-ended extension challenge framing the concept within an authentic real-world persona (e.g., Lead Engineer, Policy Analyst) where students alter a new variable or test an unscripted edge case.
+
+4. Advanced POE with Iterative Failure Analysis (For High Engagement / High Mastery)
+  - Multi-Variable Challenge: A complex simulation or dataset scenario with 3 competing constraints.
+  - First-Fail Milestone: A prediction/design phase that intentionally introduces a structural failure point, paired with a Failure Analysis Log requiring students to revise their hypothesis and iterate on Version 2.</span>
+            <button onclick="copyPrompt('prompt-universal-poe', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'lpo-cycles': {
+        title: 'Learn-Predict-Observe (LPO) Cycle (1.1)',
+        tag: 'Disconnected Strugglers (LE/LM)',
+        body: `
+          <p class="text-slate-600">Replaces traditional Predict-Observe-Explain with a Learn-First framework. Building foundational vocabulary before asking for predictions protects working memory and prevents shutdown.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-lpo">Create an LPO (Learn-Predict-Observe) sequence for [INSERT TOPIC/STANDARD] in [INSERT SUBJECT] for grade [INSERT GRADE LEVEL].
+
+1. Learn Phase: Provide a concise 3-minute direct-instruction script or diagram scaffold that establishes core vocabulary and foundational mental models without overwhelming working memory.
+2. Predict Phase: Draft a structured multiple-choice prediction prompt with embedded rationale stems ("I predict X because Y") based directly on the Learn phase material.
+3. Observe Phase: Design a hands-on or visual observation task with a clear 3-column verification table (What I Predicted vs. What Occurred vs. Core Takeaway).
+
+Ensure the tone is supportive, removes high-stakes ambiguity, and guarantees early mastery wins.</span>
+            <button onclick="copyPrompt('prompt-lpo', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'phenomenon': {
+        title: 'Phenomenon Stories with 3-Step Logic Chains (1.2)',
+        tag: 'Disconnected Strugglers (LE/LM)',
+        body: `
+          <p class="text-slate-600">Captures attention using Keller's ARCS curiosity hooks (incongruity/conflict) and deconstructs complex causal relationships into strict 3-step logic chains.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-phenomenon">Design a Phenomenon Story for [INSERT TOPIC] in [INSERT SUBJECT].
+
+1. The Conflict Hook: Write a 100-word narrative featuring a real-world incongruity or puzzling paradox that immediately sparks curiosity.
+2. The 3-Step Logic Chain: Deconstruct the phenomenon into exactly three sequential, bite-sized logical steps (Step A -> Step B -> Step C) using accessible language.
+3. Checked Understanding: Include two targeted open-ended reflection questions that prompt students to identify the pattern without risking cognitive overload.</span>
+            <button onclick="copyPrompt('prompt-phenomenon', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'chunked-text': {
+        title: '12-Minute Chunked Text & Engagement Bridge (1.3)',
+        tag: 'Disconnected Strugglers (LE/LM)',
+        body: `
+          <p class="text-slate-600">Protects working memory by capping direct instruction or reading blocks at 12 minutes, inserting immediate Turn &amp; Talk engagement bridges with scaffolded sentence starters.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-chunked">Format the following text/concept [INSERT TEXT/TOPIC] into a 12-Minute Engagement Bridge structure for [INSERT SUBJECT].
+
+1. Segment 1 (Max 12 minutes): Chunk the content into key takeaway bullet points with bolded core terms.
+2. Engagement Bridge: Create a 2-minute "Turn and Talk" peer prompt connecting the topic to a concrete, modern-day scenario.
+3. Sentence Frame: Provide a fill-in-the-blank sentence starter for students needing output support.</span>
+            <button onclick="copyPrompt('prompt-chunked', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'poe-cycles': {
+        title: 'Classic Predict-Observe-Explain (POE) Cycle (2.1)',
+        tag: 'Eager Novices (HE/LM)',
+        body: `
+          <p class="text-slate-600">Leverages high student motivation to drive active hypothesis testing. Forcing a prediction prior to observation creates a cognitive conflict that accelerates schema reorganization.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-poe-classic">Create a classic POE (Predict-Observe-Explain) activity for high-engagement, low-mastery students covering [INSERT TOPIC].
+
+1. Predict: Formulate a compelling, non-intuitive scenario prompt. Ask students to select an outcome and justify their hypothesis in writing.
+2. Observe: Outline a structured observation guide specifying exactly which variables or qualitative changes students must track.
+3. Explain: Provide a guided graphic organizer prompt that bridges student observations to formal academic terminology and underlying principles.</span>
+            <button onclick="copyPrompt('prompt-poe-classic', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'exam-wrappers': {
+        title: 'Diagnostic Exam/Task Wrappers (2.2)',
+        tag: 'Eager Novices (HE/LM)',
+        body: `
+          <p class="text-slate-600">Focuses high student energy on metacognition. Directs focus away from raw scores and toward systematic error analysis (careless vs. foundational) and actionable study goal setting.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-wrapper">Generate a Diagnostic Reflection Wrapper for an upcoming or completed assessment on [INSERT TOPIC/SKILL].
+
+Include 3 distinct sections:
+1. Reflection on Preparation: Prompts analyzing study strategies used (e.g., active recall vs. passive review).
+2. Error Analysis Matrix: A 3-column table categorized by Careless Error, Misconception, or Unstudied Material.
+3. Next-Step Action Plan: Formulate two specific goal statements for the next learning cycle.</span>
+            <button onclick="copyPrompt('prompt-wrapper', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'poee-cycles': {
+        title: 'Predict-Observe-Explain-Explore (POEE) Cycle (3.1)',
+        tag: 'Coasting Experts (LE/HM)',
+        body: `
+          <p class="text-slate-600">Extends standard POE into an open-ended "Explore" phase where high-mastery students apply concepts to novel, unscripted contexts, edge cases, or original research questions.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-poee">Develop a POEE (Predict-Observe-Explain-Explore) challenge for [INSERT ADVANCED TOPIC] in [INSERT SUBJECT].
+
+1. POE Core: Provide a brief high-level scenario requiring predictive analysis and evidence synthesis.
+2. Explore Expansion: Design an open-ended extension project where students manipulate an additional variable, test a real-world edge case, or propose an original follow-up investigation.
+3. Evaluation Matrix: Define success metrics based on depth of inquiry and rigorous conceptual transfer.</span>
+            <button onclick="copyPrompt('prompt-poee', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'service-learning': {
+        title: 'Service Learning & Community Data-to-Action (3.2)',
+        tag: 'Coasting Experts (LE/HM)',
+        body: `
+          <p class="text-slate-600">Connects academic mastery directly to real-world community impact through local data collection, stakeholder briefs, and deliverables created for authentic external audiences.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-service">Build a Service Learning Project toolkit for [INSERT TOPIC/SUBJECT] using a Data-to-Action structure.
+
+1. Identification & Mechanics: Frame a real-world local community challenge where academic knowledge (e.g., statistical analysis, policy writing, environmental testing) is required.
+2. Collection Toolkit: Outline standardized data-gathering methods (surveys, field audits, sensors).
+3. Authentic Deliverable: Specify a professional output format (e.g., policy brief, city council presentation) targeted at an authentic external audience.</span>
+            <button onclick="copyPrompt('prompt-service', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'citizen-science': {
+        title: 'Citizen Science & Professional Data Literacy (4.1)',
+        tag: 'Accelerators (HE/HM)',
+        body: `
+          <p class="text-slate-600">Engages high-performing students directly with live research datasets using professional tools (NASA Globe, Tuva, ArcGIS) to contribute authentic observations to active databases.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-citizen">Create a Citizen Science Research Brief for [INSERT DOMAIN/TOPIC].
+
+1. Platform Integration: Select or adapt a real-world citizen science framework (e.g., NASA Globe, iNaturalist, Tuva, ArcGIS).
+2. Research Protocol: Define clear data-entry procedures, sampling methods, and quality control checks.
+3. Synthesis & Contribution: Draft prompts requiring students to analyze global trends from local contributions and publish conclusions to a shared master set.</span>
+            <button onclick="copyPrompt('prompt-citizen', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'iterative-design': {
+        title: 'Iterative Design Loop & Failure Analysis (4.2)',
+        tag: 'Accelerators (HE/HM)',
+        body: `
+          <p class="text-slate-600">Embeds productive frustration by forcing multi-variable competing constraints and treating Version 1 as an intentional failure milestone to evaluate strategic revision cycles.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-iterative">Design an Iterative Design Loop task for [INSERT ADVANCED SKILL/TOPIC].
+
+1. Multi-Variable Challenge: Establish a complex project goal with 3 competing constraints (e.g., budget vs. speed, word limit vs. thematic depth).
+2. First-Fail Milestone: Require an initial prototype submission evaluated strictly through a "Failure Analysis Log" identifying exact structural breakdowns.
+3. The Pivot & Iteration: Define success criteria based on measured growth and strategic iteration between Version 1 and Version 2.</span>
+            <button onclick="copyPrompt('prompt-iterative', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'workforce-personas': {
+        title: 'Workforce Personas & Client Briefs',
+        tag: 'Coasting Experts (LE/HM)',
+        body: `
+          <p class="text-slate-600">Reframe academic assignments into authentic industry deliverables with real client constraints and external audiences.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-workforce">Transform an assignment on [INSERT TOPIC] in [INSERT SUBJECT] into a professional workforce project for high-mastery, disengaged students (LE/HM).
+
+Generate:
+1. Professional Role Title and simulated client scenario.
+2. Specific industry deliverables required by the client.
+3. 2 realistic client constraints (e.g., budget limits, spatial constraints, strict length bounds).</span>
+            <button onclick="copyPrompt('prompt-workforce', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'logic-bridges': {
+        title: 'Logic & Thesis Scaffolds',
+        tag: 'Eager Novices (HE/LM)',
+        body: `
+          <p class="text-slate-600">Explicit argument trees and reasoning flowcharts converting enthusiastic intuitive claims into well-supported thesis statements.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-logic">Design a Logic Bridge scaffold for [INSERT TOPIC] in [INSERT SUBJECT] for enthusiastic learners lacking prerequisite concepts (HE/LM):
+
+1. Identify 3 foundational prerequisite concepts students frequently miss.
+2. Outline a step-by-step argument or reasoning flowchart.
+3. Provide a worked example with embedded thinking prompts and sentence stems.</span>
+            <button onclick="copyPrompt('prompt-logic', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      },
+      'tactical-design': {
+        title: 'Tactical System Design',
+        tag: 'Accelerators (HE/HM)',
+        body: `
+          <p class="text-slate-600">Challenge advanced learners in physical education or creative arts to engineer new rule systems, spatial plays, or performance choreography.</p>
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider my-2">Teacher AI Prompt Template</h4>
+          <div class="relative bg-slate-900 text-slate-200 p-3 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto">
+            <span id="prompt-tactical">Design a Tactical System challenge for [INSERT SPORT/ART FORM/SKILL] targeting high-mastery students (HE/HM):
+
+1. Establish 3 novel physical or environmental constraints (e.g., restricted court zones, limited contact rules, timing caps).
+2. Require students to design a new playbook/system that optimizes scoring/performance under these rules.
+3. Include a peer-evaluation defense protocol where students test and refine another group's system.</span>
+            <button onclick="copyPrompt('prompt-tactical', this)" class="absolute top-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs font-semibold rounded transition">Copy</button>
+          </div>
+        `
+      }
+    };
+
+    let activeSubject = 'all';
+
+    function filterSubject(subjectKey, buttonElem) {
+      activeSubject = subjectKey;
+      document.querySelectorAll('.subject-btn').forEach(btn => {
+        btn.className = "subject-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+      buttonElem.className = "subject-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-sm";
+      renderMatrix();
+    }
+
+    function renderMatrix() {
+      const quadrants = ['he-lm', 'he-hm', 'le-lm', 'le-hm'];
+      quadrants.forEach(quadKey => {
+        const listElem = document.getElementById(`list-${quadKey}`);
+        listElem.innerHTML = '';
+        const items = strategiesDatabase[quadKey].filter(strat =>
+          activeSubject === 'all' || strat.subjects.includes(activeSubject)
+        );
+        if (items.length === 0) {
+          listElem.innerHTML = `<li class="text-xs text-slate-400 italic p-2">No strategies specifically tagged for this discipline filter.</li>`;
+          return;
+        }
+        items.forEach(strat => {
+          const li = document.createElement('li');
+          li.className = "p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200/80 transition flex flex-col items-start gap-1.5";
+          li.innerHTML = `
+            <button onclick="openModal('${strat.id}')" class="text-xs font-extrabold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-md border border-indigo-200/80 transition text-left flex items-center gap-1">
+              <span>${strat.name}</span>
+              <span class="text-indigo-400">&rarr;</span>
+            </button>
+            <p class="text-xs text-slate-600 leading-normal">${strat.desc}</p>
+          `;
+          listElem.appendChild(li);
+        });
+      });
+    }
+
+    function openModal(id) {
+      const data = modalContentData[id];
+      if (!data) return;
+      document.getElementById('modalTag').innerText = data.tag;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalBody').innerHTML = data.body;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    }
+
+    function closeModalOnBG(event) {
+      if (event.target.id === 'modalOverlay') closeModal();
+    }
+
+    function copyPrompt(elementId, btnElem) {
+      const textToCopy = document.getElementById(elementId).innerText;
+      const executeSuccess = () => {
+        const origText = btnElem.innerText;
+        btnElem.innerText = "Copied!";
+        btnElem.classList.replace('bg-indigo-600', 'bg-emerald-600');
+        setTimeout(() => {
+          btnElem.innerText = origText;
+          btnElem.classList.replace('bg-emerald-600', 'bg-indigo-600');
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(textToCopy).then(executeSuccess).catch(() => fallbackCopy(textToCopy, executeSuccess));
+      } else {
+        fallbackCopy(textToCopy, executeSuccess);
+      }
+    }
+
+    function fallbackCopy(text, successCallback) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        successCallback();
+      } catch (err) {
+        console.error("Copy failed", err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // Playbook Accordion Toggle Behavior
+    document.querySelectorAll('.accordion-day, .nested-accordion').forEach(button => {
+      button.addEventListener('click', () => {
+        button.classList.toggle('active');
+        const panel = button.nextElementSibling;
+        panel.style.display = (panel.style.display === "block") ? "none" : "block";
+      });
+    });
+
+    window.onload = function() {
+      renderMatrix();
+    };
+  </script>
+</body>
+</html>

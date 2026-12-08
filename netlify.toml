@@ -3,6 +3,16 @@
   functions = "netlify/functions"
 
 [[redirects]]
+  from = "/EMC2"
+  to = "/emc2/"
+  status = 301
+
+[[redirects]]
+  from = "/EMC2/*"
+  to = "/emc2/:splat"
+  status = 301
+
+[[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
