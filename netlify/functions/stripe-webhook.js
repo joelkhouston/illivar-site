@@ -39,12 +39,15 @@ exports.handler = async (event) => {
           .trim()
           .toLowerCase();
 
-        if (email) {
-          await supabase.from("users").upsert({
-            email,
-            tier: "pro",
-            stripe_customer_id: session.customer,
-          });
+if (email) {
+          await supabase.from("users").upsert(
+            {
+              email,
+              tier: "pro",
+              stripe_customer_id: session.customer,
+            },
+            { onConflict: "email" }
+          );
         }
         break;
       }

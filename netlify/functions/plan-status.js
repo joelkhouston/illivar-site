@@ -16,13 +16,14 @@ exports.handler = async (event) => {
   try {
     const body = JSON.parse(event.body || "{}");
     const email = (body.email || "").trim().toLowerCase();
+
     if (!email || !email.includes("@")) {
       return { statusCode: 400, body: JSON.stringify({ error: "Valid email required" }) };
     }
 
     const domain = email.split("@")[1];
 
-    // 1. Check school/district domain license
+    // 1. Check active school/district domain license
     const { data: domainRow } = await supabase
       .from("licensed_domains")
       .select("*")
@@ -44,7 +45,7 @@ exports.handler = async (event) => {
     }
 
     // 2. Check individual teacher record
-    const { data: user } = await supabase
+    let { data: user } = await supabase
       .from("users")
       .select("*")
       .eq("email", email)
@@ -63,20 +64,29 @@ exports.handler = async (event) => {
       };
     }
 
-    let creditsUsed = user.credits_used || 0;
+    // Reset 30-day counter if expired
     const periodStart = new Date(user.billing_period_start).getTime();
     if (Date.now() - periodStart >= THIRTY_DAYS_MS) {
-      creditsUsed = 0;
+      const nowIso = new Date().toISOString();
+      const { data: resetUser } = await supabase
+        .from("users")
+        .update({ credits_used: 0, billing_period_start: nowIso })
+        .eq("email", email)
+        .select()
+        .single();
+      if (resetUser) user = resetUser;
     }
+
+    const plan = user.tier === "pro" ? "pro" : "free";
 
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        plan: user.tier === "pro" ? "pro" : "free",
+        plan,
         organization: "",
-        credits_used: creditsUsed,
-        limit: user.tier === "pro" ? null : FREE_MONTHLY_LIMIT,
+        credits_used: user.credits_used || 0,
+        limit: plan === "free" ? FREE_MONTHLY_LIMIT : null,
       }),
     };
   } catch (err) {

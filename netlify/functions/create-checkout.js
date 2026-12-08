@@ -15,6 +15,7 @@ exports.handler = async (event) => {
   try {
     const body = JSON.parse(event.body || "{}");
     const email = (body.email || "").trim().toLowerCase();
+    const interval = body.interval === "annual" ? "annual" : "monthly";
 
     if (!email || !email.includes("@")) {
       return { statusCode: 400, body: JSON.stringify({ error: "Valid email required" }) };
@@ -42,12 +43,23 @@ exports.handler = async (event) => {
       };
     }
 
-    // Otherwise create a Stripe Checkout Session for Teacher Pro
+    const priceId =
+      interval === "annual"
+        ? process.env.STRIPE_ANNUAL_PRICE_ID || process.env.STRIPE_PRICE_ID
+        : process.env.STRIPE_PRICE_ID;
+
+    if (!priceId) {
+      return {
+        statusCode: 500,
+        body: JSON.stringify({ error: `Stripe price ID not configured for ${interval} plan.` }),
+      };
+    }
+
     const sessionParams = {
       mode: "subscription",
-      line_items: [{ price: process.env.STRIPE_PRICE_ID, quantity: 1 }],
+      line_items: [{ price: priceId, quantity: 1 }],
       client_reference_id: email,
-      metadata: { teacher_email: email },
+      metadata: { teacher_email: email, billing_interval: interval },
       success_url: `${baseUrl}/ai-profile-creator/?upgraded=true`,
       cancel_url: `${baseUrl}/ai-profile-creator/`,
     };
