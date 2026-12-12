@@ -1,70 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Illivar — Educator Tools &amp; Apps</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Illivar — Reclaiming Planning Time &amp; Creative Energy for K–12 Teachers</title>
+  <meta name="description" content="Built by active K–12 educators. Simple, custom workflows and tools that eliminate repetitive classroom data tracking so teachers can focus on students and craft." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 40px 32px;
-      max-width: 520px;
-      width: 100%;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-    }
-    h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-    p { color: #475569; line-height: 1.6; margin-bottom: 24px; }
-    .app-link {
-      display: block;
-      padding: 16px 20px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #0f172a;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .app-link:hover {
-      background: #e2e8f0;
-      border-color: #94a3b8;
-    }
-    .app-title { font-weight: 600; font-size: 16px; display: block; margin-bottom: 4px; }
-    .app-desc { font-size: 14px; color: #475569; }
-    footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 13px;
-      color: #64748b;
-    }
+    body { font-family: 'Inter', sans-serif; }
   </style>
 </head>
-<body>
-  <main class="card">
-    <h1>Illivar</h1>
-    <p>Workflow automation and AI tools built for K–12 educators.</p>
+<body class="bg-slate-50 text-slate-800 antialiased">
 
-    <a class="app-link" href="/AI-Profile-Creator/">
-      <span class="app-title">AI Student Profile Creator &rarr;</span>
-      <span class="app-desc">Google Sheets&trade; add-on for classroom roster sync, student reflection forms, and privacy-first profile synthesis.</span>
-    </a>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-teal-700 text-white font-bold flex items-center justify-center text-sm tracking-tight">IL</span>
+        <span class="font-bold text-slate-900 text-lg tracking-tight">Illivar</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#friction-check" class="hover:text-teal-700 transition">60-Sec Friction Check</a>
+        <a href="#tools" class="hover:text-teal-700 transition">Educator Tools</a>
+        <a href="#about" class="hover:text-teal-700 transition">Who We Are</a>
+      </nav>
+      <a href="mailto:joel@illivar.com?subject=7-Minute%20Teacher%20Workflow%20Chat"
+         class="inline-flex items-center px-3.5 py-2 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800 transition shadow-sm">
+        7-Min Teacher Chat
+      </a>
+    </div>
+  </header>
 
-    <footer>
-      Contact: <a href="mailto:joelkhouston@gmail.com" style="color:#475569;">joelkhouston@gmail.com</a>
-    </footer>
-  </main>
+  <!-- Hero Section -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold uppercase tracking-wide mb-6">
+        Built by Active K–12 Educators
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+        Less time acting like a data clerk.<br class="hidden sm:inline" />
+        <span class="text-teal-700">More time teaching with craft.</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        We help passionate K–12 teachers whose calling has been buried under compliance tasks and scattered student data reclaim their planning time—so they can teach lessons they’re excited about with curiosity, craft, and genuine presence.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#friction-check"
+           class="w-full sm:w-auto px-6 py-3 rounded-lg bg-teal-700 text-white font-medium hover:bg-teal-800 transition shadow-sm">
+          Try the 60-Second Friction Check
+        </a>
+        <a href="#tools"
+           class="w-full sm:w-auto px-6 py-3 rounded-lg bg-white text-slate-700 font-medium border border-slate-300 hover:bg-slate-50 transition">
+          Explore Free Teacher Tools
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 60-Second Classroom Friction Check -->
+  <section id="friction-check" class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Where is your planning period actually going?</h2>
+        <p class="mt-3 text-slate-600">
+          Check the repetitive tasks you find yourself doing by hand every week to see how a lightweight background workflow can take them off your plate.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="grid sm:grid-cols-2 gap-3.5" id="friction-options">
+          <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-teal-400 cursor-pointer transition bg-slate-50/50">
+            <input type="checkbox" value="Observation &amp; behavior notes" data-hours="1.5"
+                   data-fix="A single-tab entry sheet with one checkbox that automatically moves notes into a running student log—no copy-pasting or reformatting."
+                   class="mt-1 h-4 w-4 text-teal-700 rounded border-slate-300 focus:ring-teal-600 friction-cb" />
+            <div>
+              <span class="font-semibold text-slate-900 block text-sm">Scattered observation &amp; behavior notes</span>
+              <span class="text-xs text-slate-500">Copying notes between tabs or rebuilding logs after class visits</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-teal-400 cursor-pointer transition bg-slate-50/50">
+            <input type="checkbox" value="Repetitive parent &amp; counselor updates" data-hours="1.5"
+                   data-fix="Consolidated student notes that auto-assemble into clean, personalized parent update drafts ready for a quick human review."
+                   class="mt-1 h-4 w-4 text-teal-700 rounded border-slate-300 focus:ring-teal-600 friction-cb" />
+            <div>
+              <span class="font-semibold text-slate-900 block text-sm">Repetitive parent &amp; team updates</span>
+              <span class="text-xs text-slate-500">Piecing together progress details from scratch before emailing home</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-teal-400 cursor-pointer transition bg-slate-50/50">
+            <input type="checkbox" value="Accommodation &amp; intervention tracking" data-hours="1.25"
+                   data-fix="A dynamic roster view that flags accommodation needs and mastery gaps automatically without manual spreadsheet sorting."
+                   class="mt-1 h-4 w-4 text-teal-700 rounded border-slate-300 focus:ring-teal-600 friction-cb" />
+            <div>
+              <span class="font-semibold text-slate-900 block text-sm">Accommodation &amp; intervention tracking</span>
+              <span class="text-xs text-slate-500">Juggling IEP/504 checklists and differentiation plans across rosters</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-teal-400 cursor-pointer transition bg-slate-50/50">
+            <input type="checkbox" value="Manual spreadsheet formatting &amp; logistics" data-hours="1.25"
+                   data-fix="Lightweight rules inside the tools you already use that clean, sort, and route routine classroom records in the background."
+                   class="mt-1 h-4 w-4 text-teal-700 rounded border-slate-300 focus:ring-teal-600 friction-cb" />
+            <div>
+              <span class="font-semibold text-slate-900 block text-sm">Manual formatting &amp; classroom logistics</span>
+              <span class="text-xs text-slate-500">Moving data between forms, gradebooks, and trackers by hand</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Dynamic Result Panel -->
+        <div id="friction-result" class="mt-6 p-5 rounded-xl bg-teal-50/80 border border-teal-200 hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-teal-800">Estimated Clerical Drag</p>
+              <p class="text-xl font-bold text-slate-900 mt-0.5">
+                ~<span id="hours-saved">0</span> hours / week <span class="text-sm font-normal text-slate-600">(~<span id="yearly-hours">0</span> hrs per school year)</span>
+              </p>
+            </div>
+            <a id="share-bottleneck-btn"
+               href="mailto:joel@illivar.com?subject=7-Minute%20Teacher%20Workflow%20Chat"
+               class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800 transition shrink-0">
+              Share Your Bottleneck (7-Min Chat) &rarr;
+            </a>
+          </div>
+          <div class="mt-4 pt-4 border-t border-teal-200/80">
+            <p class="text-xs font-semibold text-teal-900 uppercase tracking-wide mb-1.5">What a simple fix looks like:</p>
+            <ul id="fix-list" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free & Active Educator Tools -->
+  <section id="tools" class="py-16 bg-white border-t border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Available Now</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Practical tools built for real classrooms</h2>
+        <p class="mt-2 text-slate-600">
+          Every framework and tool on Illivar started as a solution to an actual classroom bottleneck—not an abstract software pitch.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Card 1: AI Student Profile Creator -->
+        <div class="rounded-2xl border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-teal-300 transition bg-slate-50/40">
+          <div>
+            <div class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-medium mb-4">
+              Google Sheets Add-On
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">AI Student Profile Creator</h3>
+            <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+              Turn scattered classroom observations, grades, and learning notes into clear, actionable student differentiation profiles directly inside Google Sheets—without rewriting summaries from scratch.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+            <a href="/AI-Profile-Creator/" class="text-sm font-semibold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1">
+              Open AI Student Profile Creator <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: EMC2 Framework -->
+        <div class="rounded-2xl border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-teal-300 transition bg-slate-50/40">
+          <div>
+            <div class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 text-xs font-medium mb-4">
+              Free Instructional Framework
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">EMC&sup2; Strategy Matrix &amp; Playbook</h3>
+            <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+              An 8-day rotation and engagement-mastery quadrant designed to help teachers match targeted classroom strategies to where students actually are—without adding prep overhead.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+            <a href="/EMC2/" class="text-sm font-semibold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1">
+              Explore the EMC&sup2; Matrix <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Cohort Callout (Research Phase) -->
+      <div class="mt-8 rounded-2xl bg-slate-900 text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-400 mb-1.5">
+            Currently in Teacher Research
+          </span>
+          <h3 class="text-xl font-bold">The Workload Automation Lab for Teachers</h3>
+          <p class="mt-2 text-slate-300 text-sm leading-relaxed">
+            We’re currently interviewing experienced K–12 teachers in schools without dedicated tech support teams to shape a hands-on, build-from-scratch workshop—teaching educators how to eliminate their own repetitive admin bottlenecks without relying on complicated apps.
+          </p>
+        </div>
+        <!-- Swap this mailto link for a Google Calendar appointment link anytime -->
+        <a href="mailto:joel@illivar.com?subject=Teacher%20Workflow%20Interview%20(7%20Mins)"
+           class="px-5 py-3 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold transition shrink-0">
+          Join a 7-Min Research Chat
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Credibility Section -->
+  <section id="about" class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Who We Are</span>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">Educators first, builders second</h2>
+        <p class="mt-3 text-slate-600 leading-relaxed">
+          Illivar was founded by <strong>Joel Houston</strong> (high school physics, astronomy, and engineering teacher with 10+ years in the classroom) and <strong>C&eacute;sar Jaramillo</strong> (high school biology educator and learning researcher).
+        </p>
+        <p class="mt-3 text-slate-600 leading-relaxed">
+          We noticed a recurring pattern across schools: dedicated teachers rarely struggle with teaching—they get worn down by clunky, manual paperwork that eats up the exact planning periods meant for students and lesson design. Instead of handing teachers another bloated software platform to learn, we focus on small, practical workflows that run quietly in the background.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 text-sm text-slate-500">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 Illivar. Built for K–12 educators.</p>
+      <div class="flex items-center gap-6">
+        <a href="/privacy.html" class="hover:text-slate-800 transition">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-slate-800 transition">Terms of Service</a>
+        <a href="mailto:joel@illivar.com" class="hover:text-slate-800 transition">joel@illivar.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Friction Check Logic -->
+  <script>
+    const checkboxes = document.querySelectorAll('.friction-cb');
+    const resultPanel = document.getElementById('friction-result');
+    const hoursEl = document.getElementById('hours-saved');
+    const yearlyEl = document.getElementById('yearly-hours');
+    const fixList = document.getElementById('fix-list');
+    const shareBtn = document.getElementById('share-bottleneck-btn');
+
+    function updateFrictionCheck() {
+      let totalHours = 0;
+      const selected = [];
+      fixList.innerHTML = '';
+
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          totalHours += parseFloat(cb.dataset.hours || 0);
+          selected.push(cb.value);
+          const li = document.createElement('li');
+          li.textContent = cb.dataset.fix;
+          fixList.appendChild(li);
+        }
+      });
+
+      if (selected.length === 0) {
+        resultPanel.classList.add('hidden');
+        return;
+      }
+
+      resultPanel.classList.remove('hidden');
+      hoursEl.textContent = totalHours % 1 === 0 ? totalHours : totalHours.toFixed(1);
+      yearlyEl.textContent = Math.round(totalHours * 36);
+
+      const subject = encodeURIComponent('7-Minute Teacher Workflow Chat');
+      const body = encodeURIComponent(
+        `Hi Joel,\n\nI clicked through Illivar and checked the friction areas eating into my planning time:\n- ${selected.join('\n- ')}\n\nI'd be open to a quick 7-minute chat about how this looks in my classroom.\n`
+      );
+      shareBtn.href = `mailto:joel@illivar.com?subject=${subject}&body=${body}`;
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateFrictionCheck));
+  </script>
 </body>
 </html>
