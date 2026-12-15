@@ -96,52 +96,70 @@ exports.handler = async (event) => {
       }
     }
 
-    // 3. Call Gemini API with 3.x model fallback
-    const modelTiers = [
-      "gemini-3.5-flash",
+    // 3. Call Gemini API with 3.x model fallback and per-model timeout
+    const MODEL_SEQUENCE = [
       "gemini-3.5-flash-lite",
-      "gemini-3.8-flash",
       "gemini-3.1-flash-lite",
+      "gemini-3.5-flash",
+      "gemini-3.8-flash",
     ];
 
     let geminiText = null;
     let modelUsed = null;
     const errorsByModel = [];
 
-    for (const model of modelTiers) {
+    for (const model of MODEL_SEQUENCE) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
-      const res = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY,
-        },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: promptText }] }],
-          generationConfig: {
-            temperature: 0.3,
-            responseMimeType: "application/json",
-            thinkingConfig: { thinkingBudget: 512 },
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": process.env.GEMINI_API_KEY,
           },
-        }),
-      });
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: promptText }] }],
+            generationConfig: {
+              temperature: 0.3,
+              responseMimeType: "application/json",
+              thinkingConfig: { thinkingBudget: 512 },
+            },
+          }),
+          signal: AbortSignal.timeout(7000),
+        });
 
-      const data = await res.json();
-      if (res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
-        geminiText = data.candidates[0].content.parts[0].text;
-        modelUsed = model;
-        break;
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch (_) {
+          // Non-JSON response body
+        }
+
+        if (res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
+          geminiText = data.candidates[0].content.parts[0].text;
+          modelUsed = model;
+          break;
+        }
+
+        const errMsg = data.error?.message || `HTTP ${res.status}`;
+        console.warn(`[generate-profiles] ${model} failed (${res.status}): ${errMsg}`);
+        errorsByModel.push(`${model}: ${errMsg}`);
+      } catch (fetchErr) {
+        const errMsg =
+          fetchErr.name === "TimeoutError" || fetchErr.name === "AbortError"
+            ? "Request timed out (7s)"
+            : fetchErr.message;
+        console.warn(`[generate-profiles] ${model} aborted/error: ${errMsg}`);
+        errorsByModel.push(`${model}: ${errMsg}`);
       }
-
-      const errMsg = data.error?.message || `HTTP ${res.status}`;
-      console.warn(`[generate-profiles] ${model} failed (${res.status}): ${errMsg}`);
-      errorsByModel.push(`${model}: ${errMsg}`);
     }
 
     if (!geminiText) {
       return {
         statusCode: 502,
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           error: "Gemini API failed",
           details: errorsByModel.join(" | "),
@@ -175,6 +193,7 @@ exports.handler = async (event) => {
     console.error("generate-profiles error:", err);
     return {
       statusCode: 500,
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ error: err.message }),
     };
   }
