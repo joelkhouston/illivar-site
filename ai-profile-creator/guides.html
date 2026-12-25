@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Guides | AI Student Profile Creator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-700 to-indigo-500 flex items-center justify-center text-white font-bold text-sm shadow-sm">SP</div>
+        <span class="font-extrabold text-base text-slate-900 tracking-tight">AI Student Profile Creator</span>
+      </a>
+      <a href="index.html" class="text-sm font-semibold text-blue-600 hover:text-blue-700">&larr; Back to Overview</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+    <div class="text-center max-w-2xl mx-auto space-y-3">
+      <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200/60 text-blue-700 text-xs font-semibold">Video Tutorials</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Quick-Guide Video Series</h1>
+      <p class="text-slate-600">Six short walkthroughs covering everything from first-time installation to generating AI student profiles and EMC² quadrants.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8" id="guides-grid"></div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto px-4 space-y-2">
+      <div class="flex justify-center space-x-6 text-sm mb-2">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <a href="privacy.html" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-blue-600">Terms of Service</a>
+      </div>
+      <p>Google Sheets™, Google Forms™, Google Classroom™, Google Gemini™, and Google Workspace™ are trademarks of Google LLC.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Replace each YOUTUBE_ID_* string with the 11-character video ID from YouTube
+const GUIDES = [
+      { step: 1, title: "Install & First-Time Setup", duration: "1:42", desc: "Install from the Workspace Marketplace, refresh Extensions if needed, and sync your Google Classroom rosters.", youtubeId: "aEj93x2M9qE" },
+      { step: 2, title: "Create a Linked Student Survey", duration: "1:01", desc: "Generate a Student Reflection Form from the setup wizard or sidebar and link it straight to your sheet.", youtubeId: "boF5OWiZ2dU" },
+      { step: 3, title: "Ingest Survey Data into the Log", duration: "0:22", desc: "Import raw Form Responses into clean, organized rows inside the Interaction_Log tab.", youtubeId: "QUjDQZ8zDQo" },
+      { step: 4, title: "Generate & Refresh AI Student Profiles", duration: "0:35", desc: "Search or select students in the sidebar, refresh summaries, and review strategies in the Profiles tab.", youtubeId: "FF8h2KhzbUg" },
+      { step: 5, title: "Optional Grade Context & EMC² Quadrants", duration: "1:07", desc: "Turn on optional Grades integration in Settings to generate color-coded EMC² quadrants and reasoning.", youtubeId: "o8mPaAZdwl4" },
+      { step: 6, title: "Log an Individual Student Observation", duration: "0:32", desc: "Record quick classroom notes or check-ins directly from the sidebar LOG tab.", youtubeId: "RDUVuOvJWgo" }
+    ];
+
+    const grid = document.getElementById('guides-grid');
+    grid.innerHTML = GUIDES.map((g) => {
+      const hasVideo = g.youtubeId && !g.youtubeId.startsWith('YOUTUBE_ID_');
+      const mediaHtml = hasVideo
+        ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${g.youtubeId}?rel=0" title="${g.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
+        : `<div class="w-full h-full flex flex-col items-center justify-center text-center p-4 text-white bg-slate-900">
+             <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center mb-2">
+               <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+             </div>
+             <p class="text-xs text-slate-300">Video ID pending</p>
+           </div>`;
+
+      return `
+        <article id="video-${g.step}" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="aspect-video bg-slate-900">${mediaHtml}</div>
+          <div class="p-5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Video ${g.step}</span>
+              <span class="text-xs font-mono text-slate-400">${g.duration}</span>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">${g.title}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">${g.desc}</p>
+          </div>
+        </article>`;
+    }).join('');
+  </script>
+</body>
+</html>
