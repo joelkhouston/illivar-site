@@ -236,7 +236,7 @@
   <main class="container">
     <article class="doc-card">
       <h1>Privacy Policy</h1>
-      <span class="last-updated">AI Student Profile Creator • Last Updated: November 2026</span>
+      <span class="last-updated">AI Student Profile Creator • Last Updated: December 2026</span>
 
       <h2>1. Introduction</h2>
       <p>This Privacy Policy describes how the <strong>AI Student Profile Creator</strong> Google Workspace Add-on ("the Add-on", "we", "us", or "our") handles data when educators and institutions install and use the Add-on within Google Workspace (Google Docs™, Google Sheets™, or Google Forms™).</p>
@@ -303,16 +303,16 @@
           </thead>
           <tbody>
             <tr>
-              <td><code>.../auth/spreadsheets</code></td>
-              <td>Creates and formats profile tabs and writes summaries in Google Sheets™.</td>
+              <td><code>.../auth/spreadsheets.currentonly</code></td>
+              <td>Creates and formats profile tabs and writes summaries only inside the active Google Sheet™ spreadsheet you open with the Add-on.</td>
             </tr>
             <tr>
               <td><code>.../auth/classroom.*</code></td>
               <td>Reads course rosters and student names/emails from Google Classroom™ to populate profiles.</td>
             </tr>
             <tr>
-              <td><code>.../auth/drive</code></td>
-              <td>Accesses or exports user-selected profile documents/sheets.</td>
+              <td><code>.../auth/drive.file</code></td>
+              <td>Accesses or exports only the specific profile files and forms created or explicitly opened with the Add-on.</td>
             </tr>
             <tr>
               <td><code>.../auth/documents</code></td>
