@@ -381,7 +381,7 @@ const GUIDES = [
     function selectGuide(index) {
       const guide = GUIDES[index];
       buttons.forEach((btn, i) => btn.classList.toggle('active', i === index));
-
+      iframe.src = `https://www.youtube.com/embed/${guide.youtubeId}?rel=0&cc_load_policy=0`;
       if (guide.youtubeId && !guide.youtubeId.startsWith('YOUTUBE_ID_')) {
         iframe.src = `https://www.youtube.com/embed/${guide.youtubeId}?rel=0`;
         iframe.classList.remove('hidden');
