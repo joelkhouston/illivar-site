@@ -24,6 +24,14 @@
     .shadow-soft {
       box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
     }
+    .guide-btn.active {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .guide-btn.active .step-badge {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-500 selection:text-white">
@@ -45,12 +53,12 @@
       <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
         <a href="#features" class="hover:text-blue-600 transition-colors">Features</a>
         <a href="#modules" class="hover:text-blue-600 transition-colors">AI Modules</a>
-        <a href="#demo" class="hover:text-blue-600 transition-colors">Demo</a>
-        <a href="https://joelkhouston.github.io/profile-ai-landing/privacy.html" class="hover:text-blue-600 transition-colors">Privacy Policy</a>
+        <a href="#demo" class="hover:text-blue-600 transition-colors">Quick Guides</a>
+        <a href="privacy.html" class="hover:text-blue-600 transition-colors">Privacy Policy</a>
       </nav>
       <div class="flex items-center space-x-3">
-        <a href="#get-started" class="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
-          Get Workspace Add-on
+        <a href="guides.html" class="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+          Video Guides
         </a>
       </div>
     </div>
@@ -78,7 +86,7 @@
             </a>
             <a href="#demo" class="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-xl border border-slate-300 shadow-sm transition-all flex items-center justify-center space-x-2">
               <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
-              <span>Watch 2-Min Demo</span>
+              <span>Watch Quick Guides</span>
             </a>
           </div>
           <!-- Quick Badges -->
@@ -109,13 +117,11 @@
               </div>
               <span class="text-xs text-slate-400 font-mono">Student Profiles - Google Sheets™</span>
             </div>
-            <!-- Simulated Sheet Rows -->
             <div class="space-y-3 font-sans text-xs">
               <div class="bg-blue-600 text-white p-2.5 rounded-lg font-bold flex justify-between items-center">
                 <span>Classroom Roster: Algebra 101</span>
                 <span class="bg-blue-700 px-2 py-0.5 rounded text-[10px]">Active Sync</span>
               </div>
-              <!-- Student Profile Card Mock -->
               <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-2">
                 <div class="flex justify-between items-center border-b pb-1.5 border-slate-100">
                   <span class="font-bold text-slate-900">Alex Smith (STUDENT_1)</span>
@@ -148,7 +154,6 @@
         <p class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Everything you need for data-driven student support</p>
       </div>
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <!-- Feature 1 -->
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all shadow-soft group">
           <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5 group-hover:bg-blue-600 group-hover:text-white transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
@@ -156,7 +161,6 @@
           <h3 class="text-lg font-bold text-slate-900 mb-2">FERPA Privacy Shield</h3>
           <p class="text-sm text-slate-600 leading-relaxed">Student names and emails are masked into secure tokens (e.g., <code>STUDENT_1</code>) prior to AI processing.</p>
         </div>
-        <!-- Feature 2 -->
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all shadow-soft group">
           <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
@@ -164,7 +168,6 @@
           <h3 class="text-lg font-bold text-slate-900 mb-2">Google Classroom™ Sync</h3>
           <p class="text-sm text-slate-600 leading-relaxed">Import active course rosters directly into Google Sheets™ spreadsheets with a single click using read-only Google APIs.</p>
         </div>
-        <!-- Feature 3 -->
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all shadow-soft group">
           <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -172,7 +175,6 @@
           <h3 class="text-lg font-bold text-slate-900 mb-2">Mobile Observation Forms</h3>
           <p class="text-sm text-slate-600 leading-relaxed">Auto-generates linked Google Forms™ surveys so teachers can log quick observations on phones or tablets during class.</p>
         </div>
-        <!-- Feature 4 -->
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all shadow-soft group">
           <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -232,19 +234,108 @@
     </div>
   </section>
 
-  <!-- Video Walkthrough Section -->
+  <!-- Step-by-Step Quick Guides Section -->
   <section id="demo" class="py-20 bg-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-xs font-extrabold uppercase tracking-widest text-blue-600 mb-2">See It In Action</h2>
-      <h3 class="text-3xl font-extrabold text-slate-900 mb-8">2-Minute End-to-End Walkthrough</h3>
-      <div class="relative aspect-video rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-900 flex items-center justify-center group">
-        <!-- Placeholder for embed video -->
-        <div class="text-center p-6 space-y-4">
-          <div class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-xs font-extrabold uppercase tracking-widest text-blue-600 mb-2">See It In Action</h2>
+        <h3 class="text-3xl font-extrabold text-slate-900 sm:text-4xl mb-3">Step-by-Step Quick Guides</h3>
+        <p class="text-slate-600">Short 1-minute walkthroughs covering setup, survey workflows, AI profile generation, and classroom logging.</p>
+      </div>
+
+      <!-- Featured Video Player -->
+      <div class="relative aspect-video rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-900 mb-8">
+        <iframe
+          id="guide-iframe"
+          class="w-full h-full hidden"
+          src=""
+          title="AI Student Profile Creator Video Guide"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+        <div id="guide-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-3 text-white">
+          <div class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg">
             <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
           </div>
-          <p class="text-sm text-slate-300 font-medium">Click to watch setup wizard, roster sync, and AI profile generation in Google Sheets™ spreadsheets</p>
+          <p id="placeholder-title" class="text-lg font-bold">Video 1: Install &amp; First-Time Setup</p>
+          <p id="placeholder-desc" class="text-sm text-slate-300 max-w-md">Upload this clip to YouTube and paste its ID into the script to enable playback.</p>
         </div>
+      </div>
+
+      <!-- Playlist Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="guide-playlist">
+        <button type="button" data-index="0" class="guide-btn active text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-all shadow-sm flex items-start space-x-3">
+          <span class="step-badge shrink-0 w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">1</span>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-sm text-slate-900">Install &amp; First-Time Setup</p>
+              <span class="text-[11px] font-mono text-slate-400">1:42</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Install from Marketplace, run the setup wizard, and sync Google Classroom rosters.</p>
+          </div>
+        </button>
+
+        <button type="button" data-index="1" class="guide-btn text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-all shadow-sm flex items-start space-x-3">
+          <span class="step-badge shrink-0 w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">2</span>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-sm text-slate-900">Create a Linked Student Survey</p>
+              <span class="text-[11px] font-mono text-slate-400">1:01</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Generate a Student Reflection Form wired directly to your spreadsheet.</p>
+          </div>
+        </button>
+
+        <button type="button" data-index="2" class="guide-btn text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-all shadow-sm flex items-start space-x-3">
+          <span class="step-badge shrink-0 w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">3</span>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-sm text-slate-900">Ingest Survey Data into the Log</p>
+              <span class="text-[11px] font-mono text-slate-400">0:22</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Condense raw Form Responses into clean rows in Interaction_Log.</p>
+          </div>
+        </button>
+
+        <button type="button" data-index="3" class="guide-btn text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-all shadow-sm flex items-start space-x-3">
+          <span class="step-badge shrink-0 w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">4</span>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-sm text-slate-900">Generate &amp; Refresh AI Profiles</p>
+              <span class="text-[11px] font-mono text-slate-400">0:35</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Search students, refresh summaries, and view strategies on the Profiles tab.</p>
+          </div>
+        </button>
+
+        <button type="button" data-index="4" class="guide-btn text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-all shadow-sm flex items-start space-x-3">
+          <span class="step-badge shrink-0 w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">5</span>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-sm text-slate-900">Grade Context &amp; EMC² Quadrants</p>
+              <span class="text-[11px] font-mono text-slate-400">1:07</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Enable optional Grades integration and color-coded quadrant placement.</p>
+          </div>
+        </button>
+
+        <button type="button" data-index="5" class="guide-btn text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 transition-all shadow-sm flex items-start space-x-3">
+          <span class="step-badge shrink-0 w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">6</span>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-sm text-slate-900">Log an Individual Observation</p>
+              <span class="text-[11px] font-mono text-slate-400">0:32</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Record quick one-off check-ins right from the sidebar LOG tab.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="guides.html" class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700">
+          Open dedicated Quick Guides page &rarr;
+        </a>
       </div>
     </div>
   </section>
@@ -258,8 +349,9 @@
           <span class="text-white font-bold text-sm">AI Student Profile Creator</span>
         </div>
         <div class="flex space-x-6 text-sm">
-          <a href="https://joelkhouston.github.io/profile-ai-landing/privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="https://joelkhouston.github.io/profile-ai-landing/terms.html" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="guides.html" class="hover:text-white transition-colors">Quick Guides</a>
+          <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a>
         </div>
       </div>
       <div class="space-y-2 text-slate-500 leading-relaxed">
@@ -268,5 +360,45 @@
       </div>
     </div>
   </footer>
+
+  <!-- Video Playlist Script -->
+  <script>
+    // Replace each YOUTUBE_ID_* string with the 11-character video ID from YouTube
+const GUIDES = [
+      { title: "Video 1: Install & First-Time Setup", youtubeId: "aEj93x2M9qE" },
+      { title: "Video 2: Create a Linked Student Survey", youtubeId: "boF5OWiZ2dU" },
+      { title: "Video 3: Ingest Survey Data into the Log", youtubeId: "QUjDQZ8zDQo" },
+      { title: "Video 4: Generate & Refresh AI Student Profiles", youtubeId: "FF8h2KhzbUg" },
+      { title: "Video 5: Optional Grade Context & EMC² Quadrants", youtubeId: "o8mPaAZdwl4" },
+      { title: "Video 6: Log an Individual Student Observation", youtubeId: "RDUVuOvJWgo" }
+    ];
+
+    const iframe = document.getElementById('guide-iframe');
+    const placeholder = document.getElementById('guide-placeholder');
+    const placeholderTitle = document.getElementById('placeholder-title');
+    const buttons = document.querySelectorAll('.guide-btn');
+
+    function selectGuide(index) {
+      const guide = GUIDES[index];
+      buttons.forEach((btn, i) => btn.classList.toggle('active', i === index));
+
+      if (guide.youtubeId && !guide.youtubeId.startsWith('YOUTUBE_ID_')) {
+        iframe.src = `https://www.youtube.com/embed/${guide.youtubeId}?rel=0`;
+        iframe.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        iframe.src = '';
+        iframe.classList.add('hidden');
+        placeholderTitle.textContent = guide.title;
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => selectGuide(Number(btn.dataset.index)));
+    });
+
+    selectGuide(0);
+  </script>
 </body>
 </html>
