@@ -23,20 +23,9 @@
       --text-primary-dark:  #EDEAE4;
       --text-muted-dark:    #8C8A84;
 
-      --bg-canvas-light:    #F7F5F0;
-      --bg-surface-light:   #FFFFFF;
-      --border-light:       #E2DFD7;
-      --text-primary-light: #181816;
-      --text-muted-light:   #63615C;
-
       --accent-warm:          #C85A32;
       --accent-warm-hover:    #B04C28;
       --accent-warm-tint:     rgba(200, 90, 50, 0.12);
-      --status-success-dark:  #5A7D65;
-      --status-success-light: #3D6349;
-      --status-warning-dark:  #C99738;
-      --status-warning-light: #A6781E;
-      --status-error:         #B8433E;
 
       --font-display:       'Source Serif 4', 'Newsreader', Georgia, serif;
       --font-body:          'Source Serif 4', 'Newsreader', Georgia, serif;
@@ -401,84 +390,6 @@
       }
     }
 
-    /* Brand Reference Strip */
-    .asset-grid {
-      margin-top: 1.75rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    @media (min-width: 768px) {
-      .asset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .asset-card {
-      border: var(--border-width) solid var(--border-dark);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background-color: var(--bg-canvas-dark);
-    }
-
-    .asset-stage-dark {
-      background-color: var(--bg-canvas-dark);
-      padding: 1.25rem;
-      min-height: 7.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: var(--border-width) solid var(--border-dark);
-    }
-
-    .asset-stage-light {
-      background-color: var(--bg-canvas-light);
-      color: var(--text-primary-light);
-      padding: 1.25rem;
-      min-height: 7.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: var(--border-width) solid var(--border-dark);
-    }
-
-    .asset-stage-dark img,
-    .asset-stage-light img {
-      max-width: 100%;
-      max-height: 5.5rem;
-      height: auto;
-      display: block;
-    }
-
-    .asset-meta {
-      padding: 0.9rem 1rem;
-      font-family: var(--font-ui);
-    }
-
-    .asset-name {
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .asset-spec {
-      font-size: 0.75rem;
-      color: var(--text-muted-dark);
-      margin: 0.25rem 0 0;
-    }
-
-    .asset-links {
-      margin-top: 0.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.75rem;
-    }
-
-    .asset-links a {
-      color: var(--accent-warm);
-      text-decoration: none;
-    }
-
     footer {
       border-top: var(--border-width) solid var(--border-dark);
       padding: 2rem 0;
@@ -519,7 +430,6 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#friction-check">60-sec friction check</a>
         <a href="#tools">Educator tools</a>
-        <a href="#brand-assets">Brand kit</a>
         <a href="#about">Who we are</a>
       </nav>
       <a href="mailto:connect@illivar.com?subject=7-Minute%20Teacher%20Workflow%20Chat" class="btn-primary">
@@ -683,74 +593,8 @@
     </div>
   </section>
 
-  <!-- Brand Asset Reference Sheet (Matches Committed /assets/brand/ Inventory) -->
-  <section id="brand-assets" class="section">
-    <div class="container-wide">
-      <div style="max-width: 44rem;">
-        <span class="eyebrow">Hosted reference library</span>
-        <h2 class="section-heading">Icons, symbols, and lockups in context</h2>
-        <p class="section-lead">
-          Canonical files live under <code>/assets/brand/</code>. Wide banners (masthead bar, app footer strip, @2x email header, and OG card) remain pending until added.
-        </p>
-      </div>
-
-      <div class="asset-grid">
-        <div class="asset-card">
-          <div class="asset-stage-dark">
-            <img src="/assets/brand/illivar-lockup-dark.png"
-                 alt="Illivar dark horizontal lockup"
-                 onerror="this.replaceWith(createFallbackLockup('#EDEAE4'));" />
-          </div>
-          <div class="asset-meta">
-            <p class="asset-name">Dark Mark &amp; Lockup</p>
-            <p class="asset-spec">Web masthead &amp; dark surfaces &bull; SVG + PNG + ICO</p>
-            <div class="asset-links">
-              <a href="/assets/brand/illivar-mark-dark.svg">Mark SVG</a>
-              <a href="/assets/brand/illivar-lockup-dark.png">Lockup PNG</a>
-              <a href="/assets/brand/icon-32-dark.ico">32px ICO</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="asset-card">
-          <div class="asset-stage-light">
-            <img src="/assets/brand/illivar-lockup-light.png"
-                 alt="Illivar light horizontal lockup"
-                 onerror="this.replaceWith(createFallbackLockup('#181816'));" />
-          </div>
-          <div class="asset-meta">
-            <p class="asset-name">Light Mark &amp; Lockup</p>
-            <p class="asset-spec">Workspace add-ons &amp; email signatures &bull; SVG + PNG</p>
-            <div class="asset-links">
-              <a href="/assets/brand/illivar-mark-light.svg">Mark SVG</a>
-              <a href="/assets/brand/illivar-lockup-light.png">Lockup PNG</a>
-              <a href="/assets/brand/illivar-mark-light-transparent.png">Transparent PNG</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="asset-card">
-          <div class="asset-stage-dark">
-            <img src="/assets/brand/apple-touch-icon.png"
-                 alt="Illivar Apple touch icon"
-                 onerror="this.replaceWith(createFallbackOg());" />
-          </div>
-          <div class="asset-meta">
-            <p class="asset-name">App &amp; Tab Icon Set</p>
-            <p class="asset-spec">16, 32, 48, 192, 512px dark/light &bull; 180px touch</p>
-            <div class="asset-links">
-              <a href="/assets/brand/apple-touch-icon.png">Apple Touch</a>
-              <a href="/assets/brand/icon-192-dark.png">192px Dark</a>
-              <a href="/assets/brand/icon-512-light.png">512px Light</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- About / Credibility Section -->
-  <section id="about" class="section section-bordered">
+  <section id="about" class="section">
     <div class="container-narrow">
       <div class="panel">
         <span class="eyebrow">Who we are</span>
@@ -796,33 +640,6 @@
         <circle cx="22" cy="10" r="3.2" fill="#C85A32" />
       `;
       return svg;
-    }
-
-    function createFallbackLockup(inkColor) {
-      const wrap = document.createElement('div');
-      wrap.style.display = 'inline-flex';
-      wrap.style.alignItems = 'center';
-      wrap.style.gap = '0.6rem';
-      wrap.appendChild(createFallbackMark(inkColor));
-      const label = document.createElement('span');
-      label.textContent = 'ILLIVAR';
-      label.style.fontFamily = 'var(--font-display)';
-      label.style.fontWeight = '600';
-      label.style.letterSpacing = '0.05em';
-      label.style.color = inkColor;
-      wrap.appendChild(label);
-      return wrap;
-    }
-
-    function createFallbackOg() {
-      const wrap = createFallbackLockup('#EDEAE4');
-      const note = document.createElement('span');
-      note.textContent = '180×180';
-      note.style.fontFamily = 'var(--font-ui)';
-      note.style.fontSize = '0.75rem';
-      note.style.color = '#8C8A84';
-      wrap.appendChild(note);
-      return wrap;
     }
 
     const checkboxes = document.querySelectorAll('.friction-cb');
