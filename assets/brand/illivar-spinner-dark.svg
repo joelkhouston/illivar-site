@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" role="img" aria-label="Loading">
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="1.6s" repeatCount="indefinite" />
+    <path d="M 53.52 27.43 A 22 22 0 1 1 38.80 11.07" fill="none" stroke="#EDEAE4" stroke-width="5.5" stroke-linecap="butt" />
+    <circle cx="48.35" cy="17.28" r="4.5" fill="#C85A32" />
+  </g>
+</svg>
