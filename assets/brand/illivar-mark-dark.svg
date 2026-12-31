@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Illivar mark">
+  <rect width="64" height="64" fill="#181816" />
+  <path d="M 46.5 15.5 A 22 22 0 1 0 53.5 34.5" fill="none" stroke="#EDEAE4" stroke-width="5.5" stroke-linecap="butt" />
+  <circle cx="49" cy="18" r="5.5" fill="#C85A32" />
+</svg>
