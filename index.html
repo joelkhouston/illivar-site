@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Illivar — Reclaiming Planning Time &amp; Creative Energy for K–12 Teachers</title>
   <meta name="description" content="Built by active K–12 educators. Simple, custom workflows and tools that eliminate repetitive classroom data tracking so teachers can focus on students and craft." />
+
+  <!-- Favicons & App Icons (/assets/brand/) -->
+  <link rel="icon" href="/assets/brand/icon-32-dark.ico" sizes="32x32" />
+  <link rel="icon" href="/assets/brand/icon-16-dark.ico" sizes="16x16" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/illivar-mark-dark.svg" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
@@ -15,13 +22,27 @@
       --border-dark:        #2E2D2A;
       --text-primary-dark:  #EDEAE4;
       --text-muted-dark:    #8C8A84;
-      --accent-warm:        #C85A32;
-      --accent-warm-hover:  #B04C28;
-      --accent-warm-tint:   rgba(200, 90, 50, 0.12);
-      --status-success:     #5A7D65;
-      --font-serif:         'Source Serif 4', 'Newsreader', Georgia, serif;
-      --font-sans:          'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+
+      --bg-canvas-light:    #F7F5F0;
+      --bg-surface-light:   #FFFFFF;
+      --border-light:       #E2DFD7;
+      --text-primary-light: #181816;
+      --text-muted-light:   #63615C;
+
+      --accent-warm:          #C85A32;
+      --accent-warm-hover:    #B04C28;
+      --accent-warm-tint:     rgba(200, 90, 50, 0.12);
+      --status-success-dark:  #5A7D65;
+      --status-success-light: #3D6349;
+      --status-warning-dark:  #C99738;
+      --status-warning-light: #A6781E;
+      --status-error:         #B8433E;
+
+      --font-display:       'Source Serif 4', 'Newsreader', Georgia, serif;
+      --font-body:          'Source Serif 4', 'Newsreader', Georgia, serif;
+      --font-ui:            'IBM Plex Sans', 'Inter', system-ui, sans-serif;
       --radius-sm:          4px;
+      --border-width:       1px;
     }
 
     * { box-sizing: border-box; }
@@ -30,73 +51,68 @@
       margin: 0;
       background-color: var(--bg-canvas-dark);
       color: var(--text-primary-dark);
-      font-family: var(--font-serif);
+      font-family: var(--font-body);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    .ui-font { font-family: var(--font-sans); }
-    .serif-font { font-family: var(--font-serif); }
-
+    .ui-font { font-family: var(--font-ui); }
     .container-narrow { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
     .container-wide { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
 
-    /* Header */
+    /* Header Masthead */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background-color: rgba(24, 24, 22, 0.92);
+      background-color: rgba(24, 24, 22, 0.94);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-dark);
+      border-bottom: var(--border-width) solid var(--border-dark);
     }
 
     .header-inner {
       max-width: 64rem;
       margin: 0 auto;
       padding: 0 1.25rem;
-      height: 4rem;
+      height: 4.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
 
-    .brand-link {
+    .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 0.625rem;
+      gap: 0.65rem;
       text-decoration: none;
       color: var(--text-primary-dark);
     }
 
-    .brand-mark {
-      width: 2rem;
+    .brand-lockup img {
       height: 2rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--accent-warm);
-      color: var(--accent-warm);
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 0.8125rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: 0.02em;
+      width: auto;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary-dark);
     }
 
     .nav-links {
       display: none;
       align-items: center;
       gap: 1.5rem;
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
       font-size: 0.875rem;
       font-weight: 500;
     }
 
-    @media (min-width: 640px) {
-      .nav-links { display: flex; }
-    }
+    @media (min-width: 640px) { .nav-links { display: flex; } }
 
     .nav-links a {
       color: var(--text-muted-dark);
@@ -114,12 +130,11 @@
       border-radius: var(--radius-sm);
       background-color: var(--accent-warm);
       color: var(--text-primary-dark);
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
       font-size: 0.875rem;
       font-weight: 600;
       text-decoration: none;
-      border: 1px solid var(--accent-warm);
-      transition: background-color 150ms ease, border-color 150ms ease;
+      border: var(--border-width) solid var(--accent-warm);
       white-space: nowrap;
     }
 
@@ -136,12 +151,11 @@
       border-radius: var(--radius-sm);
       background-color: transparent;
       color: var(--text-primary-dark);
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
       font-size: 0.9375rem;
       font-weight: 500;
       text-decoration: none;
-      border: 1px solid var(--border-dark);
-      transition: border-color 150ms ease, background-color 150ms ease;
+      border: var(--border-width) solid var(--border-dark);
     }
 
     .btn-secondary:hover {
@@ -152,16 +166,15 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       color: var(--accent-warm);
     }
 
-    /* Hero */
     .hero {
-      border-bottom: 1px solid var(--border-dark);
+      border-bottom: var(--border-width) solid var(--border-dark);
       padding: 4.5rem 0;
       text-align: center;
     }
@@ -169,18 +182,14 @@
     .hero h1 {
       margin: 1.25rem auto 0;
       max-width: 46rem;
-      font-family: var(--font-serif);
+      font-family: var(--font-display);
       font-size: clamp(2.1rem, 4.5vw, 3.25rem);
       font-weight: 600;
       line-height: 1.15;
       letter-spacing: -0.015em;
-      color: var(--text-primary-dark);
     }
 
-    .hero h1 em {
-      font-style: italic;
-      color: var(--accent-warm);
-    }
+    .hero h1 em { font-style: italic; color: var(--accent-warm); }
 
     .hero p {
       margin: 1.5rem auto 0;
@@ -198,21 +207,19 @@
       gap: 0.875rem;
     }
 
-    /* Sections */
     .section { padding: 4.5rem 0; }
     .section-bordered {
       background-color: var(--bg-surface-dark);
-      border-top: 1px solid var(--border-dark);
-      border-bottom: 1px solid var(--border-dark);
+      border-top: var(--border-width) solid var(--border-dark);
+      border-bottom: var(--border-width) solid var(--border-dark);
     }
 
     .section-heading {
       margin: 0.35rem 0 0;
-      font-family: var(--font-serif);
+      font-family: var(--font-display);
       font-size: clamp(1.65rem, 3vw, 2.25rem);
       font-weight: 600;
       line-height: 1.2;
-      color: var(--text-primary-dark);
     }
 
     .section-lead {
@@ -221,10 +228,9 @@
       font-size: 1rem;
     }
 
-    /* Friction Check */
     .panel {
       background-color: var(--bg-surface-dark);
-      border: 1px solid var(--border-dark);
+      border: var(--border-width) solid var(--border-dark);
       border-radius: var(--radius-sm);
       padding: 1.75rem;
     }
@@ -245,13 +251,11 @@
       gap: 0.75rem;
       padding: 1rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-dark);
+      border: var(--border-width) solid var(--border-dark);
       background-color: var(--bg-canvas-dark);
       cursor: pointer;
-      transition: border-color 150ms ease, background-color 150ms ease;
     }
 
-    .option-card:hover { border-color: var(--text-muted-dark); }
     .option-card.is-checked {
       border-color: var(--accent-warm);
       background-color: var(--accent-warm-tint);
@@ -265,16 +269,14 @@
 
     .option-title {
       display: block;
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--text-primary-dark);
     }
 
     .option-desc {
       display: block;
       margin-top: 0.2rem;
-      font-family: var(--font-serif);
       font-size: 0.875rem;
       color: var(--text-muted-dark);
       line-height: 1.45;
@@ -284,7 +286,7 @@
       margin-top: 1.5rem;
       padding: 1.25rem 1.5rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-dark);
+      border: var(--border-width) solid var(--border-dark);
       border-left: 3px solid var(--accent-warm);
       background-color: var(--bg-canvas-dark);
     }
@@ -308,17 +310,15 @@
     .result-fixes {
       margin-top: 1rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--border-dark);
+      border-top: var(--border-width) solid var(--border-dark);
     }
 
     .result-fixes ul {
       margin: 0.4rem 0 0;
       padding-left: 1.25rem;
-      color: var(--text-primary-dark);
       font-size: 0.9375rem;
     }
 
-    /* Tools */
     .tools-grid {
       margin-top: 2.25rem;
       display: grid;
@@ -332,7 +332,7 @@
 
     .tool-card {
       background-color: var(--bg-canvas-dark);
-      border: 1px solid var(--border-dark);
+      border: var(--border-width) solid var(--border-dark);
       border-radius: var(--radius-sm);
       padding: 1.75rem;
       display: flex;
@@ -342,13 +342,12 @@
 
     .badge {
       display: inline-flex;
-      align-items: center;
       padding: 0.2rem 0.6rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-dark);
+      border: var(--border-width) solid var(--border-dark);
       background-color: var(--bg-surface-dark);
       color: var(--text-muted-dark);
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
       font-size: 0.75rem;
       font-weight: 500;
       margin-bottom: 1rem;
@@ -357,10 +356,9 @@
 
     .tool-card h3 {
       margin: 0;
-      font-family: var(--font-serif);
+      font-family: var(--font-display);
       font-size: 1.35rem;
       font-weight: 600;
-      color: var(--text-primary-dark);
     }
 
     .tool-card p {
@@ -372,23 +370,21 @@
     .card-footer {
       margin-top: 1.5rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--border-dark);
+      border-top: var(--border-width) solid var(--border-dark);
     }
 
     .card-footer a {
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
       font-size: 0.875rem;
       font-weight: 600;
       color: var(--accent-warm);
       text-decoration: none;
     }
 
-    .card-footer a:hover { text-decoration: underline; }
-
     .callout {
       margin-top: 1.5rem;
       background-color: var(--bg-canvas-dark);
-      border: 1px solid var(--border-dark);
+      border: var(--border-width) solid var(--border-dark);
       border-left: 3px solid var(--accent-warm);
       border-radius: var(--radius-sm);
       padding: 1.75rem;
@@ -405,11 +401,88 @@
       }
     }
 
-    /* Footer */
+    /* Brand Reference Strip */
+    .asset-grid {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .asset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .asset-card {
+      border: var(--border-width) solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-canvas-dark);
+    }
+
+    .asset-stage-dark {
+      background-color: var(--bg-canvas-dark);
+      padding: 1.25rem;
+      min-height: 7.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: var(--border-width) solid var(--border-dark);
+    }
+
+    .asset-stage-light {
+      background-color: var(--bg-canvas-light);
+      color: var(--text-primary-light);
+      padding: 1.25rem;
+      min-height: 7.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: var(--border-width) solid var(--border-dark);
+    }
+
+    .asset-stage-dark img,
+    .asset-stage-light img {
+      max-width: 100%;
+      max-height: 5.5rem;
+      height: auto;
+      display: block;
+    }
+
+    .asset-meta {
+      padding: 0.9rem 1rem;
+      font-family: var(--font-ui);
+    }
+
+    .asset-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .asset-spec {
+      font-size: 0.75rem;
+      color: var(--text-muted-dark);
+      margin: 0.25rem 0 0;
+    }
+
+    .asset-links {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .asset-links a {
+      color: var(--accent-warm);
+      text-decoration: none;
+    }
+
     footer {
-      border-top: 1px solid var(--border-dark);
+      border-top: var(--border-width) solid var(--border-dark);
       padding: 2rem 0;
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
       font-size: 0.875rem;
       color: var(--text-muted-dark);
     }
@@ -425,36 +498,28 @@
       gap: 1rem;
     }
 
-    @media (min-width: 640px) {
-      .footer-inner { flex-direction: row; }
-    }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; } }
 
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .footer-links a {
-      color: var(--text-muted-dark);
-      text-decoration: none;
-    }
-
+    .footer-links { display: flex; align-items: center; gap: 1.5rem; }
+    .footer-links a { color: var(--text-muted-dark); text-decoration: none; }
     .footer-links a:hover { color: var(--text-primary-dark); }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
+  <!-- Top Navigation Masthead -->
   <header>
     <div class="header-inner">
-      <a href="/" class="brand-link">
-        <span class="brand-mark" aria-hidden="true">IL</span>
-        <span class="ui-font" style="font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em;">Illivar</span>
+      <a href="/" class="brand-lockup">
+        <img src="/assets/brand/illivar-mark-dark.svg"
+             alt="Illivar mark"
+             onerror="this.replaceWith(createFallbackMark('#EDEAE4'));" />
+        <span class="brand-wordmark">ILLIVAR</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#friction-check">60-sec friction check</a>
         <a href="#tools">Educator tools</a>
+        <a href="#brand-assets">Brand kit</a>
         <a href="#about">Who we are</a>
       </nav>
       <a href="mailto:connect@illivar.com?subject=7-Minute%20Teacher%20Workflow%20Chat" class="btn-primary">
@@ -534,12 +599,11 @@
           </label>
         </div>
 
-        <!-- Dynamic Result Panel -->
         <div id="friction-result" class="result-panel hidden">
           <div class="result-header">
             <div>
               <p class="eyebrow" style="margin: 0;">Estimated clerical drag</p>
-              <p class="ui-font" style="margin: 0.25rem 0 0; font-size: 1.25rem; font-weight: 700; color: var(--text-primary-dark);">
+              <p class="ui-font" style="margin: 0.25rem 0 0; font-size: 1.25rem; font-weight: 700;">
                 ~<span id="hours-saved">0</span> hours / week
                 <span style="font-size: 0.875rem; font-weight: 400; color: var(--text-muted-dark);">
                   (~<span id="yearly-hours">0</span> hrs per school year)
@@ -605,7 +669,7 @@
       <div class="callout">
         <div style="max-width: 44rem;">
           <span class="eyebrow">Currently in teacher research</span>
-          <h3 class="serif-font" style="margin: 0.35rem 0 0; font-size: 1.3rem; font-weight: 600;">
+          <h3 style="margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600;">
             The Workload Automation Lab for Teachers
           </h3>
           <p style="margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--text-muted-dark);">
@@ -619,13 +683,79 @@
     </div>
   </section>
 
+  <!-- Brand Asset Reference Sheet (Matches Committed /assets/brand/ Inventory) -->
+  <section id="brand-assets" class="section">
+    <div class="container-wide">
+      <div style="max-width: 44rem;">
+        <span class="eyebrow">Hosted reference library</span>
+        <h2 class="section-heading">Icons, symbols, and lockups in context</h2>
+        <p class="section-lead">
+          Canonical files live under <code>/assets/brand/</code>. Wide banners (masthead bar, app footer strip, @2x email header, and OG card) remain pending until added.
+        </p>
+      </div>
+
+      <div class="asset-grid">
+        <div class="asset-card">
+          <div class="asset-stage-dark">
+            <img src="/assets/brand/illivar-lockup-dark.png"
+                 alt="Illivar dark horizontal lockup"
+                 onerror="this.replaceWith(createFallbackLockup('#EDEAE4'));" />
+          </div>
+          <div class="asset-meta">
+            <p class="asset-name">Dark Mark &amp; Lockup</p>
+            <p class="asset-spec">Web masthead &amp; dark surfaces &bull; SVG + PNG + ICO</p>
+            <div class="asset-links">
+              <a href="/assets/brand/illivar-mark-dark.svg">Mark SVG</a>
+              <a href="/assets/brand/illivar-lockup-dark.png">Lockup PNG</a>
+              <a href="/assets/brand/icon-32-dark.ico">32px ICO</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-stage-light">
+            <img src="/assets/brand/illivar-lockup-light.png"
+                 alt="Illivar light horizontal lockup"
+                 onerror="this.replaceWith(createFallbackLockup('#181816'));" />
+          </div>
+          <div class="asset-meta">
+            <p class="asset-name">Light Mark &amp; Lockup</p>
+            <p class="asset-spec">Workspace add-ons &amp; email signatures &bull; SVG + PNG</p>
+            <div class="asset-links">
+              <a href="/assets/brand/illivar-mark-light.svg">Mark SVG</a>
+              <a href="/assets/brand/illivar-lockup-light.png">Lockup PNG</a>
+              <a href="/assets/brand/illivar-mark-light-transparent.png">Transparent PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-stage-dark">
+            <img src="/assets/brand/apple-touch-icon.png"
+                 alt="Illivar Apple touch icon"
+                 onerror="this.replaceWith(createFallbackOg());" />
+          </div>
+          <div class="asset-meta">
+            <p class="asset-name">App &amp; Tab Icon Set</p>
+            <p class="asset-spec">16, 32, 48, 192, 512px dark/light &bull; 180px touch</p>
+            <div class="asset-links">
+              <a href="/assets/brand/apple-touch-icon.png">Apple Touch</a>
+              <a href="/assets/brand/icon-192-dark.png">192px Dark</a>
+              <a href="/assets/brand/icon-512-light.png">512px Light</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- About / Credibility Section -->
-  <section id="about" class="section">
+  <section id="about" class="section section-bordered">
     <div class="container-narrow">
       <div class="panel">
         <span class="eyebrow">Who we are</span>
         <h2 class="section-heading">Educators first, builders second</h2>
-        <p style="margin: 0.9rem 0 0; color: var(--text-primary-dark);">
+        <p style="margin: 0.9rem 0 0;">
           Illivar was founded by <strong>Joel Houston</strong> (high school physics, astronomy, and engineering teacher with 10+ years in the classroom) and <strong>C&eacute;sar Jaramillo</strong> (high school biology educator and learning researcher).
         </p>
         <p style="margin: 0.9rem 0 0; color: var(--text-muted-dark);">
@@ -638,7 +768,14 @@
   <!-- Footer -->
   <footer>
     <div class="footer-inner">
-      <p style="margin: 0;">&copy; 2026 Illivar. Built for K–12 educators.</p>
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <img src="/assets/brand/illivar-mark-dark.svg"
+             alt=""
+             width="20"
+             height="20"
+             onerror="this.style.display='none';" />
+        <p style="margin: 0;">&copy; 2026 Illivar. Built for K–12 educators.</p>
+      </div>
       <div class="footer-links">
         <a href="/privacy.html">Privacy policy</a>
         <a href="/terms.html">Terms of service</a>
@@ -647,8 +784,47 @@
     </div>
   </footer>
 
-  <!-- Interactive Friction Check Logic -->
   <script>
+    function createFallbackMark(ringColor) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 32 32');
+      svg.setAttribute('width', '28');
+      svg.setAttribute('height', '28');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = `
+        <circle cx="16" cy="16" r="11" fill="none" stroke="${ringColor}" stroke-width="2" stroke-dasharray="58 11" />
+        <circle cx="22" cy="10" r="3.2" fill="#C85A32" />
+      `;
+      return svg;
+    }
+
+    function createFallbackLockup(inkColor) {
+      const wrap = document.createElement('div');
+      wrap.style.display = 'inline-flex';
+      wrap.style.alignItems = 'center';
+      wrap.style.gap = '0.6rem';
+      wrap.appendChild(createFallbackMark(inkColor));
+      const label = document.createElement('span');
+      label.textContent = 'ILLIVAR';
+      label.style.fontFamily = 'var(--font-display)';
+      label.style.fontWeight = '600';
+      label.style.letterSpacing = '0.05em';
+      label.style.color = inkColor;
+      wrap.appendChild(label);
+      return wrap;
+    }
+
+    function createFallbackOg() {
+      const wrap = createFallbackLockup('#EDEAE4');
+      const note = document.createElement('span');
+      note.textContent = '180×180';
+      note.style.fontFamily = 'var(--font-ui)';
+      note.style.fontSize = '0.75rem';
+      note.style.color = '#8C8A84';
+      wrap.appendChild(note);
+      return wrap;
+    }
+
     const checkboxes = document.querySelectorAll('.friction-cb');
     const resultPanel = document.getElementById('friction-result');
     const hoursEl = document.getElementById('hours-saved');
