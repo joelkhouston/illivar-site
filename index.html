@@ -49,7 +49,6 @@
     .container-narrow { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
     .container-wide { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
 
-    /* Header Masthead */
     header {
       position: sticky;
       top: 0;
@@ -78,11 +77,7 @@
       color: var(--text-primary-dark);
     }
 
-    .brand-lockup img {
-      height: 2rem;
-      width: auto;
-      display: block;
-    }
+    .brand-lockup img { height: 2rem; width: auto; display: block; }
 
     .brand-wordmark {
       font-family: var(--font-display);
@@ -124,6 +119,7 @@
       font-weight: 600;
       text-decoration: none;
       border: var(--border-width) solid var(--accent-warm);
+      cursor: pointer;
       white-space: nowrap;
     }
 
@@ -145,6 +141,7 @@
       font-weight: 500;
       text-decoration: none;
       border: var(--border-width) solid var(--border-dark);
+      cursor: pointer;
     }
 
     .btn-secondary:hover {
@@ -296,6 +293,13 @@
       }
     }
 
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
     .result-fixes {
       margin-top: 1rem;
       padding-top: 1rem;
@@ -390,6 +394,54 @@
       }
     }
 
+    /* Scheduling Dialog */
+    dialog.booking-dialog {
+      width: min(44rem, calc(100vw - 2rem));
+      padding: 0;
+      border: var(--border-width) solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface-dark);
+      color: var(--text-primary-dark);
+    }
+
+    dialog.booking-dialog::backdrop {
+      background: rgba(12, 12, 11, 0.78);
+    }
+
+    .dialog-head {
+      padding: 1.15rem 1.35rem;
+      border-bottom: var(--border-width) solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .dialog-body { padding: 1.35rem; }
+
+    .embed-frame {
+      width: 100%;
+      height: 31rem;
+      border: var(--border-width) solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      display: block;
+    }
+
+    .dialog-foot {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      color: var(--text-muted-dark);
+    }
+
+    .dialog-foot a { color: var(--accent-warm); text-decoration: none; }
+
     footer {
       border-top: var(--border-width) solid var(--border-dark);
       padding: 2rem 0;
@@ -432,8 +484,10 @@
         <a href="#tools">Educator tools</a>
         <a href="#about">Who we are</a>
       </nav>
-      <a href="mailto:connect@illivar.com?subject=7-Minute%20Teacher%20Workflow%20Chat" class="btn-primary">
-        7-min teacher chat
+      <a href="https://calendar.app.google/sXnMm8QpinqMBrqJ8"
+         data-schedule-trigger
+         class="btn-primary">
+        Schedule a chat
       </a>
     </div>
   </header>
@@ -451,7 +505,11 @@
       </p>
       <div class="hero-actions">
         <a href="#friction-check" class="btn-primary">Try the 60-second friction check</a>
-        <a href="#tools" class="btn-secondary">Explore free teacher tools</a>
+        <a href="https://calendar.app.google/sXnMm8QpinqMBrqJ8"
+           data-schedule-trigger
+           class="btn-secondary">
+          Book a 7-min chat
+        </a>
       </div>
     </div>
   </section>
@@ -520,11 +578,18 @@
                 </span>
               </p>
             </div>
-            <a id="share-bottleneck-btn"
-               href="mailto:connect@illivar.com?subject=7-Minute%20Teacher%20Workflow%20Chat"
-               class="btn-primary">
-              Share your bottleneck (7-min chat) &rarr;
-            </a>
+            <div class="result-actions">
+              <a href="https://calendar.app.google/sXnMm8QpinqMBrqJ8"
+                 data-schedule-trigger
+                 class="btn-primary">
+                Pick a time on Google Calendar &rarr;
+              </a>
+              <a id="share-bottleneck-btn"
+                 href="mailto:connect@illivar.com?subject=7-Minute%20Teacher%20Workflow%20Chat"
+                 class="btn-secondary">
+                Email notes instead
+              </a>
+            </div>
           </div>
           <div class="result-fixes">
             <p class="ui-font" style="margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--accent-warm);">
@@ -586,8 +651,10 @@
             We’re currently interviewing experienced K–12 teachers in schools without dedicated tech support teams to shape a hands-on, build-from-scratch workshop—teaching educators how to eliminate their own repetitive admin bottlenecks without relying on complicated apps.
           </p>
         </div>
-        <a href="mailto:connect@illivar.com?subject=Teacher%20Workflow%20Interview%20(7%20Mins)" class="btn-primary">
-          Join a 7-min research chat
+        <a href="https://calendar.app.google/sXnMm8QpinqMBrqJ8"
+           data-schedule-trigger
+           class="btn-primary">
+          Schedule a 7-min chat
         </a>
       </div>
     </div>
@@ -621,6 +688,7 @@
         <p style="margin: 0;">&copy; 2026 Illivar. Built for K–12 educators.</p>
       </div>
       <div class="footer-links">
+        <a href="https://calendar.app.google/sXnMm8QpinqMBrqJ8" data-schedule-trigger>Schedule a chat</a>
         <a href="/privacy.html">Privacy policy</a>
         <a href="/terms.html">Terms of service</a>
         <a href="mailto:connect@illivar.com">connect@illivar.com</a>
@@ -628,7 +696,43 @@
     </div>
   </footer>
 
+  <!-- Branded Booking Drawer / Dialog (wraps Google's light-mode appointment page) -->
+  <dialog id="schedule-dialog" class="booking-dialog" aria-labelledby="schedule-title">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">Google Calendar appointments</span>
+        <h2 id="schedule-title" style="margin: 0.15rem 0 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600;">
+          7-minute teacher workflow chat
+        </h2>
+      </div>
+      <button type="button" id="close-schedule-dialog" class="btn-secondary" style="padding: 0.45rem 0.75rem; font-size: 0.8125rem;">
+        Close
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="schedule-context" style="margin: 0 0 0.9rem; font-size: 0.9375rem; color: var(--text-muted-dark);">
+        Google hosts the live time picker in its native light interface; times automatically adjust to your browser timezone.
+      </p>
+      <iframe id="schedule-iframe"
+              class="embed-frame"
+              title="Schedule a meeting with Illivar"
+              loading="lazy"></iframe>
+      <div class="dialog-foot">
+        <span>
+          <a id="schedule-external-link" href="https://calendar.app.google/sXnMm8QpinqMBrqJ8" target="_blank" rel="noopener noreferrer">
+            Open in Google Calendar &rarr;
+          </a>
+        </span>
+        <span>
+          School blocks calendars? <a id="schedule-mailto-fallback" href="mailto:connect@illivar.com?subject=7-Minute%20Teacher%20Workflow%20Chat">Email César &amp; Joel</a>
+        </span>
+      </div>
+    </div>
+  </dialog>
+
   <script>
+    const SCHEDULE_URL = 'https://calendar.app.google/sXnMm8QpinqMBrqJ8';
+
     function createFallbackMark(ringColor) {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('viewBox', '0 0 32 32');
@@ -648,10 +752,17 @@
     const yearlyEl = document.getElementById('yearly-hours');
     const fixList = document.getElementById('fix-list');
     const shareBtn = document.getElementById('share-bottleneck-btn');
+    const scheduleDialog = document.getElementById('schedule-dialog');
+    const scheduleIframe = document.getElementById('schedule-iframe');
+    const scheduleExternal = document.getElementById('schedule-external-link');
+    const scheduleContext = document.getElementById('schedule-context');
+    const scheduleFallback = document.getElementById('schedule-mailto-fallback');
+
+    let selectedFriction = [];
 
     function updateFrictionCheck() {
       let totalHours = 0;
-      const selected = [];
+      selectedFriction = [];
       fixList.innerHTML = '';
 
       checkboxes.forEach(cb => {
@@ -660,14 +771,14 @@
 
         if (cb.checked) {
           totalHours += parseFloat(cb.dataset.hours || 0);
-          selected.push(cb.value);
+          selectedFriction.push(cb.value);
           const li = document.createElement('li');
           li.textContent = cb.dataset.fix;
           fixList.appendChild(li);
         }
       });
 
-      if (selected.length === 0) {
+      if (selectedFriction.length === 0) {
         resultPanel.classList.add('hidden');
         return;
       }
@@ -678,12 +789,38 @@
 
       const subject = encodeURIComponent('7-Minute Teacher Workflow Chat');
       const body = encodeURIComponent(
-        `Hi César and Joel,\n\nI clicked through Illivar and checked the friction areas eating into my planning time:\n- ${selected.join('\n- ')}\n\nI'd be open to a quick 7-minute chat about how this looks in my classroom.\n`
+        `Hi César and Joel,\n\nI clicked through Illivar and checked the friction areas eating into my planning time:\n- ${selectedFriction.join('\n- ')}\n\nI'd be open to a quick 7-minute chat about how this looks in my classroom.\n`
       );
-      shareBtn.href = `mailto:connect@illivar.com?subject=${subject}&body=${body}`;
+      const mailtoHref = `mailto:connect@illivar.com?subject=${subject}&body=${body}`;
+      shareBtn.href = mailtoHref;
+      scheduleFallback.href = mailtoHref;
     }
 
     checkboxes.forEach(cb => cb.addEventListener('change', updateFrictionCheck));
+
+    function openScheduleDialog(event) {
+      if (!SCHEDULE_URL || SCHEDULE_URL.startsWith('PASTE_')) return;
+      event.preventDefault();
+      scheduleExternal.href = SCHEDULE_URL;
+      if (scheduleIframe.src !== SCHEDULE_URL) scheduleIframe.src = SCHEDULE_URL;
+      scheduleContext.textContent = selectedFriction.length
+        ? `Bringing up: ${selectedFriction.join(', ')}. Times adjust automatically to your browser timezone.`
+        : 'Google hosts the live time picker in its native light interface; times automatically adjust to your browser timezone.';
+
+      if (typeof scheduleDialog.showModal === 'function') {
+        scheduleDialog.showModal();
+      } else {
+        window.open(SCHEDULE_URL, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    document.querySelectorAll('[data-schedule-trigger]').forEach(link => {
+      link.addEventListener('click', openScheduleDialog);
+    });
+
+    document.getElementById('close-schedule-dialog').addEventListener('click', () => {
+      scheduleDialog.close();
+    });
   </script>
 </body>
 </html>
